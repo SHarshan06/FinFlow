@@ -1,20 +1,24 @@
-import { getTransactions } from "@/src/actions/transactions"
-import { getWallets } from "@/src/actions/wallets"
-import { getCategories } from "@/src/actions/categories"
+// src/app/(pages)/transactions/page.tsx
+import { Suspense } from "react"
 import { TransactionsClient } from "@/src/components/transactions/TransactionsClient"
+import { getTransactions } from "@/src/actions/transactions"
+import { getAccounts } from "@/src/actions/accounts"
+import { getCategories } from "@/src/actions/categories"
 
 export default async function TransactionsPage() {
-  const [transactions, wallets, categories] = await Promise.all([
+  const [transactions, accounts, categories] = await Promise.all([
     getTransactions(),
-    getWallets(),
+    getAccounts(),
     getCategories(),
   ])
 
   return (
-    <TransactionsClient
-      initialTransactions={transactions}
-      wallets={wallets}
-      categories={categories}
-    />
+    <Suspense fallback={null}>
+      <TransactionsClient
+        initialTransactions={transactions}
+        accounts={accounts}
+        categories={categories}
+      />
+    </Suspense>
   )
 }

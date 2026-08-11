@@ -5,22 +5,24 @@ import {
   SlidersHorizontal,
   Tags,
   BookOpen,
-  Repeat,
   Wand2,
 } from "lucide-react"
+import { CategoriesSettings } from "./CategorySettings/CategorySettings"
+import { TagsSettings } from "./TagSettings/TagsSettings"
+import { RulesSettings } from "./RuleSettings/RuleSettings"
 
 const clerkAppearance = {
   elements: {
     // ── Outer shell ──────────────────────────────────────────────────────────
     rootBox:  "!w-full !max-w-none",
-    cardBox:  "!w-full !max-w-none shadow-none border border-border rounded-lg overflow-hidden",
+    cardBox:  "!w-full !max-w-none shadow-none border border-border rounded-lg overflow-hidden !h-[calc(100dvh-4rem)]",
     card:     "!w-full !max-w-none shadow-none",
 
     // ── Content area ─────────────────────────────────────────────────────────
     pageScrollBox:          "!w-full !max-w-none",
     page:                   "!w-full !max-w-none",
     profilePage:            "!w-full !max-w-none",
-    profileSectionContent:  "!w-full !max-w-none ",
+    profileSectionContent:  "!w-full !max-w-none",
     profileSectionItem:     "!w-full",
 
     // ── Form elements ────────────────────────────────────────────────────────
@@ -47,38 +49,38 @@ const PreferencesIcon = () => <SlidersHorizontal className="size-4" />
 const CategoriesIcon  = () => <BookOpen className="size-4" />
 const TagsIcon        = () => <Tags className="size-4" />
 const RulesIcon       = () => <Wand2 className="size-4" />
-const MerchantsIcon   = () => <Repeat className="size-4" />
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 export function SettingsClient() {
   return (
-    <div className="flex flex-col gap-4">
-      <div>
+    <div className="flex flex-col gap-0.5">
+      <div className="sticky top-0 z-20 bg-background flex items-center justify-between py-2 px-4">
         <h1 className="text-xl font-bold text-primary">Settings</h1>
-        <p className="text-sm text-muted-foreground">Manage your account and preferences</p>
       </div>
 
-      <UserProfile routing="hash" appearance={clerkAppearance}>
-        <UserProfile.Page label="account" />
-        <UserProfile.Page label="security" />
+      <div className="px-4">
+        <UserProfile routing="path" path="/settings" appearance={clerkAppearance}>
+          <UserProfile.Page label="account" />
+          <UserProfile.Page label="security" />
 
-        <UserProfile.Page label="Preferences" url="preferences" labelIcon={<PreferencesIcon />}>
-          <CustomPage label="Preferences" />
-        </UserProfile.Page>
+          <UserProfile.Page label="Preferences" url="preferences" labelIcon={<PreferencesIcon />}>
+            <CustomPage label="Preferences" />
+          </UserProfile.Page>
 
-        <UserProfile.Page label="Categories" url="categories" labelIcon={<CategoriesIcon />}>
-          <CustomPage label="Categories" />
-        </UserProfile.Page>
+          <UserProfile.Page label="Categories" url="categories" labelIcon={<CategoriesIcon />}>
+            <CategoriesSettings />
+          </UserProfile.Page>
 
-        <UserProfile.Page label="Tags" url="tags" labelIcon={<TagsIcon />}>
-          <CustomPage label="Tags" />
-        </UserProfile.Page>
+          <UserProfile.Page label="Tags" url="tags" labelIcon={<TagsIcon />}>
+            <TagsSettings />
+          </UserProfile.Page>
 
-        <UserProfile.Page label="Rules" url="rules" labelIcon={<RulesIcon />}>
-          <CustomPage label="Rules" />
-        </UserProfile.Page>
-      </UserProfile>
+          <UserProfile.Page label="Rules" url="rules" labelIcon={<RulesIcon />}>
+            <RulesSettings />
+          </UserProfile.Page>
+        </UserProfile>
+      </div>
     </div>
   )
 }

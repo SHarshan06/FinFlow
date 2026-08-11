@@ -30,10 +30,9 @@ export type UserMinAggregateOutputType = {
   email: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  currency: string | null
   dateFormat: string | null
   theme: $Enums.Theme | null
-  defaultWalletId: string | null
+  defaultAccountId: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -42,10 +41,9 @@ export type UserMaxAggregateOutputType = {
   email: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  currency: string | null
   dateFormat: string | null
   theme: $Enums.Theme | null
-  defaultWalletId: string | null
+  defaultAccountId: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -54,10 +52,9 @@ export type UserCountAggregateOutputType = {
   email: number
   createdAt: number
   updatedAt: number
-  currency: number
   dateFormat: number
   theme: number
-  defaultWalletId: number
+  defaultAccountId: number
   _all: number
 }
 
@@ -68,10 +65,9 @@ export type UserMinAggregateInputType = {
   email?: true
   createdAt?: true
   updatedAt?: true
-  currency?: true
   dateFormat?: true
   theme?: true
-  defaultWalletId?: true
+  defaultAccountId?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -80,10 +76,9 @@ export type UserMaxAggregateInputType = {
   email?: true
   createdAt?: true
   updatedAt?: true
-  currency?: true
   dateFormat?: true
   theme?: true
-  defaultWalletId?: true
+  defaultAccountId?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -92,10 +87,9 @@ export type UserCountAggregateInputType = {
   email?: true
   createdAt?: true
   updatedAt?: true
-  currency?: true
   dateFormat?: true
   theme?: true
-  defaultWalletId?: true
+  defaultAccountId?: true
   _all?: true
 }
 
@@ -177,10 +171,9 @@ export type UserGroupByOutputType = {
   email: string
   createdAt: Date
   updatedAt: Date
-  currency: string
   dateFormat: string
   theme: $Enums.Theme
-  defaultWalletId: string | null
+  defaultAccountId: string | null
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -210,20 +203,20 @@ export type UserWhereInput = {
   email?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  currency?: Prisma.StringFilter<"User"> | string
   dateFormat?: Prisma.StringFilter<"User"> | string
   theme?: Prisma.EnumThemeFilter<"User"> | $Enums.Theme
-  defaultWalletId?: Prisma.StringNullableFilter<"User"> | string | null
-  defaultWallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
-  wallets?: Prisma.WalletListRelationFilter
+  defaultAccountId?: Prisma.StringNullableFilter<"User"> | string | null
+  defaultAccount?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
+  accounts?: Prisma.AccountListRelationFilter
   transactions?: Prisma.TransactionListRelationFilter
   budgets?: Prisma.BudgetListRelationFilter
   goals?: Prisma.GoalListRelationFilter
   categories?: Prisma.CategoryListRelationFilter
-  categoryRules?: Prisma.CategoryRuleListRelationFilter
+  tags?: Prisma.TagListRelationFilter
+  rules?: Prisma.RuleListRelationFilter
   recurringTransactions?: Prisma.RecurringTransactionListRelationFilter
-  assets?: Prisma.AssetListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  netWorthSnapshots?: Prisma.NetWorthSnapshotListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -232,20 +225,20 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
   dateFormat?: Prisma.SortOrder
   theme?: Prisma.SortOrder
-  defaultWalletId?: Prisma.SortOrderInput | Prisma.SortOrder
-  defaultWallet?: Prisma.WalletOrderByWithRelationInput
-  wallets?: Prisma.WalletOrderByRelationAggregateInput
+  defaultAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  defaultAccount?: Prisma.AccountOrderByWithRelationInput
+  accounts?: Prisma.AccountOrderByRelationAggregateInput
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
   budgets?: Prisma.BudgetOrderByRelationAggregateInput
   goals?: Prisma.GoalOrderByRelationAggregateInput
   categories?: Prisma.CategoryOrderByRelationAggregateInput
-  categoryRules?: Prisma.CategoryRuleOrderByRelationAggregateInput
+  tags?: Prisma.TagOrderByRelationAggregateInput
+  rules?: Prisma.RuleOrderByRelationAggregateInput
   recurringTransactions?: Prisma.RecurringTransactionOrderByRelationAggregateInput
-  assets?: Prisma.AssetOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -257,20 +250,20 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  currency?: Prisma.StringFilter<"User"> | string
   dateFormat?: Prisma.StringFilter<"User"> | string
   theme?: Prisma.EnumThemeFilter<"User"> | $Enums.Theme
-  defaultWalletId?: Prisma.StringNullableFilter<"User"> | string | null
-  defaultWallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
-  wallets?: Prisma.WalletListRelationFilter
+  defaultAccountId?: Prisma.StringNullableFilter<"User"> | string | null
+  defaultAccount?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
+  accounts?: Prisma.AccountListRelationFilter
   transactions?: Prisma.TransactionListRelationFilter
   budgets?: Prisma.BudgetListRelationFilter
   goals?: Prisma.GoalListRelationFilter
   categories?: Prisma.CategoryListRelationFilter
-  categoryRules?: Prisma.CategoryRuleListRelationFilter
+  tags?: Prisma.TagListRelationFilter
+  rules?: Prisma.RuleListRelationFilter
   recurringTransactions?: Prisma.RecurringTransactionListRelationFilter
-  assets?: Prisma.AssetListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  netWorthSnapshots?: Prisma.NetWorthSnapshotListRelationFilter
 }, "id" | "clerkId" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -279,10 +272,9 @@ export type UserOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
   dateFormat?: Prisma.SortOrder
   theme?: Prisma.SortOrder
-  defaultWalletId?: Prisma.SortOrderInput | Prisma.SortOrder
+  defaultAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -297,10 +289,9 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
-  currency?: Prisma.StringWithAggregatesFilter<"User"> | string
   dateFormat?: Prisma.StringWithAggregatesFilter<"User"> | string
   theme?: Prisma.EnumThemeWithAggregatesFilter<"User"> | $Enums.Theme
-  defaultWalletId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  defaultAccountId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
 
 export type UserCreateInput = {
@@ -309,19 +300,19 @@ export type UserCreateInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -330,19 +321,19 @@ export type UserUncheckedCreateInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -351,19 +342,19 @@ export type UserUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -372,19 +363,19 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -393,10 +384,9 @@ export type UserCreateManyInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
+  defaultAccountId?: string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -405,7 +395,6 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
 }
@@ -416,10 +405,9 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -428,10 +416,9 @@ export type UserCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
   dateFormat?: Prisma.SortOrder
   theme?: Prisma.SortOrder
-  defaultWalletId?: Prisma.SortOrder
+  defaultAccountId?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -440,10 +427,9 @@ export type UserMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
   dateFormat?: Prisma.SortOrder
   theme?: Prisma.SortOrder
-  defaultWalletId?: Prisma.SortOrder
+  defaultAccountId?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -452,10 +438,9 @@ export type UserMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
   dateFormat?: Prisma.SortOrder
   theme?: Prisma.SortOrder
-  defaultWalletId?: Prisma.SortOrder
+  defaultAccountId?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -489,74 +474,74 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
-export type UserCreateNestedOneWithoutWalletsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutWalletsInput, Prisma.UserUncheckedCreateWithoutWalletsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWalletsInput
+export type UserCreateNestedOneWithoutAccountsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountsInput, Prisma.UserUncheckedCreateWithoutAccountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountsInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserCreateNestedManyWithoutDefaultWalletInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutDefaultWalletInput, Prisma.UserUncheckedCreateWithoutDefaultWalletInput> | Prisma.UserCreateWithoutDefaultWalletInput[] | Prisma.UserUncheckedCreateWithoutDefaultWalletInput[]
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDefaultWalletInput | Prisma.UserCreateOrConnectWithoutDefaultWalletInput[]
-  createMany?: Prisma.UserCreateManyDefaultWalletInputEnvelope
+export type UserCreateNestedManyWithoutDefaultAccountInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDefaultAccountInput, Prisma.UserUncheckedCreateWithoutDefaultAccountInput> | Prisma.UserCreateWithoutDefaultAccountInput[] | Prisma.UserUncheckedCreateWithoutDefaultAccountInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDefaultAccountInput | Prisma.UserCreateOrConnectWithoutDefaultAccountInput[]
+  createMany?: Prisma.UserCreateManyDefaultAccountInputEnvelope
   connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
 }
 
-export type UserUncheckedCreateNestedManyWithoutDefaultWalletInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutDefaultWalletInput, Prisma.UserUncheckedCreateWithoutDefaultWalletInput> | Prisma.UserCreateWithoutDefaultWalletInput[] | Prisma.UserUncheckedCreateWithoutDefaultWalletInput[]
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDefaultWalletInput | Prisma.UserCreateOrConnectWithoutDefaultWalletInput[]
-  createMany?: Prisma.UserCreateManyDefaultWalletInputEnvelope
+export type UserUncheckedCreateNestedManyWithoutDefaultAccountInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDefaultAccountInput, Prisma.UserUncheckedCreateWithoutDefaultAccountInput> | Prisma.UserCreateWithoutDefaultAccountInput[] | Prisma.UserUncheckedCreateWithoutDefaultAccountInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDefaultAccountInput | Prisma.UserCreateOrConnectWithoutDefaultAccountInput[]
+  createMany?: Prisma.UserCreateManyDefaultAccountInputEnvelope
   connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
 }
 
-export type UserUpdateOneRequiredWithoutWalletsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutWalletsInput, Prisma.UserUncheckedCreateWithoutWalletsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWalletsInput
-  upsert?: Prisma.UserUpsertWithoutWalletsInput
+export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountsInput, Prisma.UserUncheckedCreateWithoutAccountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountsInput
+  upsert?: Prisma.UserUpsertWithoutAccountsInput
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWalletsInput, Prisma.UserUpdateWithoutWalletsInput>, Prisma.UserUncheckedUpdateWithoutWalletsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
-export type UserUpdateManyWithoutDefaultWalletNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutDefaultWalletInput, Prisma.UserUncheckedCreateWithoutDefaultWalletInput> | Prisma.UserCreateWithoutDefaultWalletInput[] | Prisma.UserUncheckedCreateWithoutDefaultWalletInput[]
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDefaultWalletInput | Prisma.UserCreateOrConnectWithoutDefaultWalletInput[]
-  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutDefaultWalletInput | Prisma.UserUpsertWithWhereUniqueWithoutDefaultWalletInput[]
-  createMany?: Prisma.UserCreateManyDefaultWalletInputEnvelope
+export type UserUpdateManyWithoutDefaultAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDefaultAccountInput, Prisma.UserUncheckedCreateWithoutDefaultAccountInput> | Prisma.UserCreateWithoutDefaultAccountInput[] | Prisma.UserUncheckedCreateWithoutDefaultAccountInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDefaultAccountInput | Prisma.UserCreateOrConnectWithoutDefaultAccountInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutDefaultAccountInput | Prisma.UserUpsertWithWhereUniqueWithoutDefaultAccountInput[]
+  createMany?: Prisma.UserCreateManyDefaultAccountInputEnvelope
   set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
   disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
   delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
   connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
-  update?: Prisma.UserUpdateWithWhereUniqueWithoutDefaultWalletInput | Prisma.UserUpdateWithWhereUniqueWithoutDefaultWalletInput[]
-  updateMany?: Prisma.UserUpdateManyWithWhereWithoutDefaultWalletInput | Prisma.UserUpdateManyWithWhereWithoutDefaultWalletInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutDefaultAccountInput | Prisma.UserUpdateWithWhereUniqueWithoutDefaultAccountInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutDefaultAccountInput | Prisma.UserUpdateManyWithWhereWithoutDefaultAccountInput[]
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
-export type UserUncheckedUpdateManyWithoutDefaultWalletNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutDefaultWalletInput, Prisma.UserUncheckedCreateWithoutDefaultWalletInput> | Prisma.UserCreateWithoutDefaultWalletInput[] | Prisma.UserUncheckedCreateWithoutDefaultWalletInput[]
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDefaultWalletInput | Prisma.UserCreateOrConnectWithoutDefaultWalletInput[]
-  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutDefaultWalletInput | Prisma.UserUpsertWithWhereUniqueWithoutDefaultWalletInput[]
-  createMany?: Prisma.UserCreateManyDefaultWalletInputEnvelope
+export type UserUncheckedUpdateManyWithoutDefaultAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDefaultAccountInput, Prisma.UserUncheckedCreateWithoutDefaultAccountInput> | Prisma.UserCreateWithoutDefaultAccountInput[] | Prisma.UserUncheckedCreateWithoutDefaultAccountInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDefaultAccountInput | Prisma.UserCreateOrConnectWithoutDefaultAccountInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutDefaultAccountInput | Prisma.UserUpsertWithWhereUniqueWithoutDefaultAccountInput[]
+  createMany?: Prisma.UserCreateManyDefaultAccountInputEnvelope
   set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
   disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
   delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
   connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
-  update?: Prisma.UserUpdateWithWhereUniqueWithoutDefaultWalletInput | Prisma.UserUpdateWithWhereUniqueWithoutDefaultWalletInput[]
-  updateMany?: Prisma.UserUpdateManyWithWhereWithoutDefaultWalletInput | Prisma.UserUpdateManyWithWhereWithoutDefaultWalletInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutDefaultAccountInput | Prisma.UserUpdateWithWhereUniqueWithoutDefaultAccountInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutDefaultAccountInput | Prisma.UserUpdateManyWithWhereWithoutDefaultAccountInput[]
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
-export type UserCreateNestedOneWithoutAssetsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAssetsInput, Prisma.UserUncheckedCreateWithoutAssetsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssetsInput
+export type UserCreateNestedOneWithoutNetWorthSnapshotsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNetWorthSnapshotsInput, Prisma.UserUncheckedCreateWithoutNetWorthSnapshotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNetWorthSnapshotsInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutAssetsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAssetsInput, Prisma.UserUncheckedCreateWithoutAssetsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssetsInput
-  upsert?: Prisma.UserUpsertWithoutAssetsInput
+export type UserUpdateOneRequiredWithoutNetWorthSnapshotsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNetWorthSnapshotsInput, Prisma.UserUncheckedCreateWithoutNetWorthSnapshotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNetWorthSnapshotsInput
+  upsert?: Prisma.UserUpsertWithoutNetWorthSnapshotsInput
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssetsInput, Prisma.UserUpdateWithoutAssetsInput>, Prisma.UserUncheckedUpdateWithoutAssetsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNetWorthSnapshotsInput, Prisma.UserUpdateWithoutNetWorthSnapshotsInput>, Prisma.UserUncheckedUpdateWithoutNetWorthSnapshotsInput>
 }
 
 export type UserCreateNestedOneWithoutCategoriesInput = {
@@ -573,18 +558,32 @@ export type UserUpdateOneRequiredWithoutCategoriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCategoriesInput, Prisma.UserUpdateWithoutCategoriesInput>, Prisma.UserUncheckedUpdateWithoutCategoriesInput>
 }
 
-export type UserCreateNestedOneWithoutCategoryRulesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutCategoryRulesInput, Prisma.UserUncheckedCreateWithoutCategoryRulesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCategoryRulesInput
+export type UserCreateNestedOneWithoutTagsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTagsInput, Prisma.UserUncheckedCreateWithoutTagsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTagsInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutCategoryRulesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutCategoryRulesInput, Prisma.UserUncheckedCreateWithoutCategoryRulesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCategoryRulesInput
-  upsert?: Prisma.UserUpsertWithoutCategoryRulesInput
+export type UserUpdateOneRequiredWithoutTagsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTagsInput, Prisma.UserUncheckedCreateWithoutTagsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTagsInput
+  upsert?: Prisma.UserUpsertWithoutTagsInput
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCategoryRulesInput, Prisma.UserUpdateWithoutCategoryRulesInput>, Prisma.UserUncheckedUpdateWithoutCategoryRulesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTagsInput, Prisma.UserUpdateWithoutTagsInput>, Prisma.UserUncheckedUpdateWithoutTagsInput>
+}
+
+export type UserCreateNestedOneWithoutRulesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRulesInput, Prisma.UserUncheckedCreateWithoutRulesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRulesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRulesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRulesInput, Prisma.UserUncheckedCreateWithoutRulesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRulesInput
+  upsert?: Prisma.UserUpsertWithoutRulesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRulesInput, Prisma.UserUpdateWithoutRulesInput>, Prisma.UserUncheckedUpdateWithoutRulesInput>
 }
 
 export type UserCreateNestedOneWithoutRecurringTransactionsInput = {
@@ -657,166 +656,166 @@ export type UserUpdateOneRequiredWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
-export type UserCreateWithoutWalletsInput = {
+export type UserCreateWithoutAccountsInput = {
   id?: string
   clerkId: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
-export type UserUncheckedCreateWithoutWalletsInput = {
+export type UserUncheckedCreateWithoutAccountsInput = {
   id?: string
   clerkId: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
+  defaultAccountId?: string | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
-export type UserCreateOrConnectWithoutWalletsInput = {
+export type UserCreateOrConnectWithoutAccountsInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutWalletsInput, Prisma.UserUncheckedCreateWithoutWalletsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountsInput, Prisma.UserUncheckedCreateWithoutAccountsInput>
 }
 
-export type UserCreateWithoutDefaultWalletInput = {
+export type UserCreateWithoutDefaultAccountInput = {
   id?: string
   clerkId: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
-export type UserUncheckedCreateWithoutDefaultWalletInput = {
+export type UserUncheckedCreateWithoutDefaultAccountInput = {
   id?: string
   clerkId: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
-export type UserCreateOrConnectWithoutDefaultWalletInput = {
+export type UserCreateOrConnectWithoutDefaultAccountInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutDefaultWalletInput, Prisma.UserUncheckedCreateWithoutDefaultWalletInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDefaultAccountInput, Prisma.UserUncheckedCreateWithoutDefaultAccountInput>
 }
 
-export type UserCreateManyDefaultWalletInputEnvelope = {
-  data: Prisma.UserCreateManyDefaultWalletInput | Prisma.UserCreateManyDefaultWalletInput[]
+export type UserCreateManyDefaultAccountInputEnvelope = {
+  data: Prisma.UserCreateManyDefaultAccountInput | Prisma.UserCreateManyDefaultAccountInput[]
   skipDuplicates?: boolean
 }
 
-export type UserUpsertWithoutWalletsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutWalletsInput, Prisma.UserUncheckedUpdateWithoutWalletsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutWalletsInput, Prisma.UserUncheckedCreateWithoutWalletsInput>
+export type UserUpsertWithoutAccountsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAccountsInput, Prisma.UserUncheckedUpdateWithoutAccountsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountsInput, Prisma.UserUncheckedCreateWithoutAccountsInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutWalletsInput = {
+export type UserUpdateToOneWithWhereWithoutAccountsInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutWalletsInput, Prisma.UserUncheckedUpdateWithoutWalletsInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAccountsInput, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
-export type UserUpdateWithoutWalletsInput = {
+export type UserUpdateWithoutAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
-export type UserUncheckedUpdateWithoutWalletsInput = {
+export type UserUncheckedUpdateWithoutAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
-export type UserUpsertWithWhereUniqueWithoutDefaultWalletInput = {
+export type UserUpsertWithWhereUniqueWithoutDefaultAccountInput = {
   where: Prisma.UserWhereUniqueInput
-  update: Prisma.XOR<Prisma.UserUpdateWithoutDefaultWalletInput, Prisma.UserUncheckedUpdateWithoutDefaultWalletInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutDefaultWalletInput, Prisma.UserUncheckedCreateWithoutDefaultWalletInput>
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDefaultAccountInput, Prisma.UserUncheckedUpdateWithoutDefaultAccountInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDefaultAccountInput, Prisma.UserUncheckedCreateWithoutDefaultAccountInput>
 }
 
-export type UserUpdateWithWhereUniqueWithoutDefaultWalletInput = {
+export type UserUpdateWithWhereUniqueWithoutDefaultAccountInput = {
   where: Prisma.UserWhereUniqueInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutDefaultWalletInput, Prisma.UserUncheckedUpdateWithoutDefaultWalletInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDefaultAccountInput, Prisma.UserUncheckedUpdateWithoutDefaultAccountInput>
 }
 
-export type UserUpdateManyWithWhereWithoutDefaultWalletInput = {
+export type UserUpdateManyWithWhereWithoutDefaultAccountInput = {
   where: Prisma.UserScalarWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutDefaultWalletInput>
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutDefaultAccountInput>
 }
 
 export type UserScalarWhereInput = {
@@ -828,104 +827,103 @@ export type UserScalarWhereInput = {
   email?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  currency?: Prisma.StringFilter<"User"> | string
   dateFormat?: Prisma.StringFilter<"User"> | string
   theme?: Prisma.EnumThemeFilter<"User"> | $Enums.Theme
-  defaultWalletId?: Prisma.StringNullableFilter<"User"> | string | null
+  defaultAccountId?: Prisma.StringNullableFilter<"User"> | string | null
 }
 
-export type UserCreateWithoutAssetsInput = {
+export type UserCreateWithoutNetWorthSnapshotsInput = {
   id?: string
   clerkId: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
 }
 
-export type UserUncheckedCreateWithoutAssetsInput = {
+export type UserUncheckedCreateWithoutNetWorthSnapshotsInput = {
   id?: string
   clerkId: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
 }
 
-export type UserCreateOrConnectWithoutAssetsInput = {
+export type UserCreateOrConnectWithoutNetWorthSnapshotsInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutAssetsInput, Prisma.UserUncheckedCreateWithoutAssetsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNetWorthSnapshotsInput, Prisma.UserUncheckedCreateWithoutNetWorthSnapshotsInput>
 }
 
-export type UserUpsertWithoutAssetsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutAssetsInput, Prisma.UserUncheckedUpdateWithoutAssetsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutAssetsInput, Prisma.UserUncheckedCreateWithoutAssetsInput>
+export type UserUpsertWithoutNetWorthSnapshotsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNetWorthSnapshotsInput, Prisma.UserUncheckedUpdateWithoutNetWorthSnapshotsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNetWorthSnapshotsInput, Prisma.UserUncheckedCreateWithoutNetWorthSnapshotsInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutAssetsInput = {
+export type UserUpdateToOneWithWhereWithoutNetWorthSnapshotsInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutAssetsInput, Prisma.UserUncheckedUpdateWithoutAssetsInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNetWorthSnapshotsInput, Prisma.UserUncheckedUpdateWithoutNetWorthSnapshotsInput>
 }
 
-export type UserUpdateWithoutAssetsInput = {
+export type UserUpdateWithoutNetWorthSnapshotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
 }
 
-export type UserUncheckedUpdateWithoutAssetsInput = {
+export type UserUncheckedUpdateWithoutNetWorthSnapshotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -936,18 +934,18 @@ export type UserCreateWithoutCategoriesInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCategoriesInput = {
@@ -956,18 +954,18 @@ export type UserUncheckedCreateWithoutCategoriesInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCategoriesInput = {
@@ -992,18 +990,18 @@ export type UserUpdateWithoutCategoriesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCategoriesInput = {
@@ -1012,114 +1010,210 @@ export type UserUncheckedUpdateWithoutCategoriesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
-export type UserCreateWithoutCategoryRulesInput = {
+export type UserCreateWithoutTagsInput = {
   id?: string
   clerkId: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
-export type UserUncheckedCreateWithoutCategoryRulesInput = {
+export type UserUncheckedCreateWithoutTagsInput = {
   id?: string
   clerkId: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
-export type UserCreateOrConnectWithoutCategoryRulesInput = {
+export type UserCreateOrConnectWithoutTagsInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutCategoryRulesInput, Prisma.UserUncheckedCreateWithoutCategoryRulesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTagsInput, Prisma.UserUncheckedCreateWithoutTagsInput>
 }
 
-export type UserUpsertWithoutCategoryRulesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutCategoryRulesInput, Prisma.UserUncheckedUpdateWithoutCategoryRulesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutCategoryRulesInput, Prisma.UserUncheckedCreateWithoutCategoryRulesInput>
+export type UserUpsertWithoutTagsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTagsInput, Prisma.UserUncheckedUpdateWithoutTagsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTagsInput, Prisma.UserUncheckedCreateWithoutTagsInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutCategoryRulesInput = {
+export type UserUpdateToOneWithWhereWithoutTagsInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutCategoryRulesInput, Prisma.UserUncheckedUpdateWithoutCategoryRulesInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTagsInput, Prisma.UserUncheckedUpdateWithoutTagsInput>
 }
 
-export type UserUpdateWithoutCategoryRulesInput = {
+export type UserUpdateWithoutTagsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
-export type UserUncheckedUpdateWithoutCategoryRulesInput = {
+export type UserUncheckedUpdateWithoutTagsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRulesInput = {
+  id?: string
+  clerkId: string
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dateFormat?: string
+  theme?: $Enums.Theme
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
+  goals?: Prisma.GoalCreateNestedManyWithoutUserInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRulesInput = {
+  id?: string
+  clerkId: string
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dateFormat?: string
+  theme?: $Enums.Theme
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
+  goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRulesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRulesInput, Prisma.UserUncheckedCreateWithoutRulesInput>
+}
+
+export type UserUpsertWithoutRulesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRulesInput, Prisma.UserUncheckedUpdateWithoutRulesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRulesInput, Prisma.UserUncheckedCreateWithoutRulesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRulesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRulesInput, Prisma.UserUncheckedUpdateWithoutRulesInput>
+}
+
+export type UserUpdateWithoutRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
+  goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
+  goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRecurringTransactionsInput = {
@@ -1128,18 +1222,18 @@ export type UserCreateWithoutRecurringTransactionsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRecurringTransactionsInput = {
@@ -1148,18 +1242,18 @@ export type UserUncheckedCreateWithoutRecurringTransactionsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRecurringTransactionsInput = {
@@ -1184,18 +1278,18 @@ export type UserUpdateWithoutRecurringTransactionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecurringTransactionsInput = {
@@ -1204,18 +1298,18 @@ export type UserUncheckedUpdateWithoutRecurringTransactionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTransactionsInput = {
@@ -1224,18 +1318,18 @@ export type UserCreateWithoutTransactionsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTransactionsInput = {
@@ -1244,18 +1338,18 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTransactionsInput = {
@@ -1280,18 +1374,18 @@ export type UserUpdateWithoutTransactionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTransactionsInput = {
@@ -1300,18 +1394,18 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBudgetsInput = {
@@ -1320,18 +1414,18 @@ export type UserCreateWithoutBudgetsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBudgetsInput = {
@@ -1340,18 +1434,18 @@ export type UserUncheckedCreateWithoutBudgetsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBudgetsInput = {
@@ -1376,18 +1470,18 @@ export type UserUpdateWithoutBudgetsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBudgetsInput = {
@@ -1396,18 +1490,18 @@ export type UserUncheckedUpdateWithoutBudgetsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGoalsInput = {
@@ -1416,18 +1510,18 @@ export type UserCreateWithoutGoalsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGoalsInput = {
@@ -1436,18 +1530,18 @@ export type UserUncheckedCreateWithoutGoalsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGoalsInput = {
@@ -1472,18 +1566,18 @@ export type UserUpdateWithoutGoalsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGoalsInput = {
@@ -1492,18 +1586,18 @@ export type UserUncheckedUpdateWithoutGoalsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1512,18 +1606,18 @@ export type UserCreateWithoutAuditLogsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWallet?: Prisma.WalletCreateNestedOneWithoutDefaultForUsersInput
-  wallets?: Prisma.WalletCreateNestedManyWithoutUserInput
+  defaultAccount?: Prisma.AccountCreateNestedOneWithoutDefaultForUsersInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1532,18 +1626,18 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
-  defaultWalletId?: string | null
-  wallets?: Prisma.WalletUncheckedCreateNestedManyWithoutUserInput
+  defaultAccountId?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
-  categoryRules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  rules?: Prisma.RuleUncheckedCreateNestedManyWithoutUserInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutUserInput
-  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutUserInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1568,18 +1662,18 @@ export type UserUpdateWithoutAuditLogsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWallet?: Prisma.WalletUpdateOneWithoutDefaultForUsersNestedInput
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  defaultAccount?: Prisma.AccountUpdateOneWithoutDefaultForUsersNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1588,78 +1682,76 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  defaultWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  defaultAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
-export type UserCreateManyDefaultWalletInput = {
+export type UserCreateManyDefaultAccountInput = {
   id?: string
   clerkId: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  currency?: string
   dateFormat?: string
   theme?: $Enums.Theme
 }
 
-export type UserUpdateWithoutDefaultWalletInput = {
+export type UserUpdateWithoutDefaultAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  wallets?: Prisma.WalletUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUpdateManyWithoutUserNestedInput
 }
 
-export type UserUncheckedUpdateWithoutDefaultWalletInput = {
+export type UserUncheckedUpdateWithoutDefaultAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-  wallets?: Prisma.WalletUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
-  categoryRules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  rules?: Prisma.RuleUncheckedUpdateManyWithoutUserNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput
-  assets?: Prisma.AssetUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  netWorthSnapshots?: Prisma.NetWorthSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
-export type UserUncheckedUpdateManyWithoutDefaultWalletInput = {
+export type UserUncheckedUpdateManyWithoutDefaultAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   dateFormat?: Prisma.StringFieldUpdateOperationsInput | string
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
 }
@@ -1670,27 +1762,29 @@ export type UserUncheckedUpdateManyWithoutDefaultWalletInput = {
  */
 
 export type UserCountOutputType = {
-  wallets: number
+  accounts: number
   transactions: number
   budgets: number
   goals: number
   categories: number
-  categoryRules: number
+  tags: number
+  rules: number
   recurringTransactions: number
-  assets: number
   auditLogs: number
+  netWorthSnapshots: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  wallets?: boolean | UserCountOutputTypeCountWalletsArgs
+  accounts?: boolean | UserCountOutputTypeCountAccountsArgs
   transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
   budgets?: boolean | UserCountOutputTypeCountBudgetsArgs
   goals?: boolean | UserCountOutputTypeCountGoalsArgs
   categories?: boolean | UserCountOutputTypeCountCategoriesArgs
-  categoryRules?: boolean | UserCountOutputTypeCountCategoryRulesArgs
+  tags?: boolean | UserCountOutputTypeCountTagsArgs
+  rules?: boolean | UserCountOutputTypeCountRulesArgs
   recurringTransactions?: boolean | UserCountOutputTypeCountRecurringTransactionsArgs
-  assets?: boolean | UserCountOutputTypeCountAssetsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  netWorthSnapshots?: boolean | UserCountOutputTypeCountNetWorthSnapshotsArgs
 }
 
 /**
@@ -1706,8 +1800,8 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountWalletsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.WalletWhereInput
+export type UserCountOutputTypeCountAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountWhereInput
 }
 
 /**
@@ -1741,8 +1835,15 @@ export type UserCountOutputTypeCountCategoriesArgs<ExtArgs extends runtime.Types
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountCategoryRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CategoryRuleWhereInput
+export type UserCountOutputTypeCountTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TagWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RuleWhereInput
 }
 
 /**
@@ -1755,15 +1856,15 @@ export type UserCountOutputTypeCountRecurringTransactionsArgs<ExtArgs extends ru
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountAssetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AssetWhereInput
+export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
 }
 
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AuditLogWhereInput
+export type UserCountOutputTypeCountNetWorthSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NetWorthSnapshotWhereInput
 }
 
 
@@ -1773,20 +1874,20 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   email?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  currency?: boolean
   dateFormat?: boolean
   theme?: boolean
-  defaultWalletId?: boolean
-  defaultWallet?: boolean | Prisma.User$defaultWalletArgs<ExtArgs>
-  wallets?: boolean | Prisma.User$walletsArgs<ExtArgs>
+  defaultAccountId?: boolean
+  defaultAccount?: boolean | Prisma.User$defaultAccountArgs<ExtArgs>
+  accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
   budgets?: boolean | Prisma.User$budgetsArgs<ExtArgs>
   goals?: boolean | Prisma.User$goalsArgs<ExtArgs>
   categories?: boolean | Prisma.User$categoriesArgs<ExtArgs>
-  categoryRules?: boolean | Prisma.User$categoryRulesArgs<ExtArgs>
+  tags?: boolean | Prisma.User$tagsArgs<ExtArgs>
+  rules?: boolean | Prisma.User$rulesArgs<ExtArgs>
   recurringTransactions?: boolean | Prisma.User$recurringTransactionsArgs<ExtArgs>
-  assets?: boolean | Prisma.User$assetsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  netWorthSnapshots?: boolean | Prisma.User$netWorthSnapshotsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1796,11 +1897,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  currency?: boolean
   dateFormat?: boolean
   theme?: boolean
-  defaultWalletId?: boolean
-  defaultWallet?: boolean | Prisma.User$defaultWalletArgs<ExtArgs>
+  defaultAccountId?: boolean
+  defaultAccount?: boolean | Prisma.User$defaultAccountArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1809,11 +1909,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  currency?: boolean
   dateFormat?: boolean
   theme?: boolean
-  defaultWalletId?: boolean
-  defaultWallet?: boolean | Prisma.User$defaultWalletArgs<ExtArgs>
+  defaultAccountId?: boolean
+  defaultAccount?: boolean | Prisma.User$defaultAccountArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -1822,46 +1921,47 @@ export type UserSelectScalar = {
   email?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  currency?: boolean
   dateFormat?: boolean
   theme?: boolean
-  defaultWalletId?: boolean
+  defaultAccountId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clerkId" | "email" | "createdAt" | "updatedAt" | "currency" | "dateFormat" | "theme" | "defaultWalletId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clerkId" | "email" | "createdAt" | "updatedAt" | "dateFormat" | "theme" | "defaultAccountId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  defaultWallet?: boolean | Prisma.User$defaultWalletArgs<ExtArgs>
-  wallets?: boolean | Prisma.User$walletsArgs<ExtArgs>
+  defaultAccount?: boolean | Prisma.User$defaultAccountArgs<ExtArgs>
+  accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
   budgets?: boolean | Prisma.User$budgetsArgs<ExtArgs>
   goals?: boolean | Prisma.User$goalsArgs<ExtArgs>
   categories?: boolean | Prisma.User$categoriesArgs<ExtArgs>
-  categoryRules?: boolean | Prisma.User$categoryRulesArgs<ExtArgs>
+  tags?: boolean | Prisma.User$tagsArgs<ExtArgs>
+  rules?: boolean | Prisma.User$rulesArgs<ExtArgs>
   recurringTransactions?: boolean | Prisma.User$recurringTransactionsArgs<ExtArgs>
-  assets?: boolean | Prisma.User$assetsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  netWorthSnapshots?: boolean | Prisma.User$netWorthSnapshotsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  defaultWallet?: boolean | Prisma.User$defaultWalletArgs<ExtArgs>
+  defaultAccount?: boolean | Prisma.User$defaultAccountArgs<ExtArgs>
 }
 export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  defaultWallet?: boolean | Prisma.User$defaultWalletArgs<ExtArgs>
+  defaultAccount?: boolean | Prisma.User$defaultAccountArgs<ExtArgs>
 }
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
-    defaultWallet: Prisma.$WalletPayload<ExtArgs> | null
-    wallets: Prisma.$WalletPayload<ExtArgs>[]
+    defaultAccount: Prisma.$AccountPayload<ExtArgs> | null
+    accounts: Prisma.$AccountPayload<ExtArgs>[]
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
     budgets: Prisma.$BudgetPayload<ExtArgs>[]
     goals: Prisma.$GoalPayload<ExtArgs>[]
     categories: Prisma.$CategoryPayload<ExtArgs>[]
-    categoryRules: Prisma.$CategoryRulePayload<ExtArgs>[]
+    tags: Prisma.$TagPayload<ExtArgs>[]
+    rules: Prisma.$RulePayload<ExtArgs>[]
     recurringTransactions: Prisma.$RecurringTransactionPayload<ExtArgs>[]
-    assets: Prisma.$AssetPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    netWorthSnapshots: Prisma.$NetWorthSnapshotPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1869,10 +1969,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     email: string
     createdAt: Date
     updatedAt: Date
-    currency: string
     dateFormat: string
     theme: $Enums.Theme
-    defaultWalletId: string | null
+    defaultAccountId: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -2267,16 +2366,17 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  defaultWallet<T extends Prisma.User$defaultWalletArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$defaultWalletArgs<ExtArgs>>): Prisma.Prisma__WalletClient<runtime.Types.Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  wallets<T extends Prisma.User$walletsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$walletsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  defaultAccount<T extends Prisma.User$defaultAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$defaultAccountArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transactions<T extends Prisma.User$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   budgets<T extends Prisma.User$budgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$budgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   goals<T extends Prisma.User$goalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$goalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   categories<T extends Prisma.User$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  categoryRules<T extends Prisma.User$categoryRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$categoryRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tags<T extends Prisma.User$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rules<T extends Prisma.User$rulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recurringTransactions<T extends Prisma.User$recurringTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recurringTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecurringTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  assets<T extends Prisma.User$assetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  netWorthSnapshots<T extends Prisma.User$netWorthSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$netWorthSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NetWorthSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2311,10 +2411,9 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
-  readonly currency: Prisma.FieldRef<"User", 'String'>
   readonly dateFormat: Prisma.FieldRef<"User", 'String'>
   readonly theme: Prisma.FieldRef<"User", 'Theme'>
-  readonly defaultWalletId: Prisma.FieldRef<"User", 'String'>
+  readonly defaultAccountId: Prisma.FieldRef<"User", 'String'>
 }
     
 
@@ -2716,46 +2815,46 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User.defaultWallet
+ * User.defaultAccount
  */
-export type User$defaultWalletArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$defaultAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Wallet
+   * Select specific fields to fetch from the Account
    */
-  select?: Prisma.WalletSelect<ExtArgs> | null
+  select?: Prisma.AccountSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Wallet
+   * Omit specific fields from the Account
    */
-  omit?: Prisma.WalletOmit<ExtArgs> | null
+  omit?: Prisma.AccountOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.WalletInclude<ExtArgs> | null
-  where?: Prisma.WalletWhereInput
+  include?: Prisma.AccountInclude<ExtArgs> | null
+  where?: Prisma.AccountWhereInput
 }
 
 /**
- * User.wallets
+ * User.accounts
  */
-export type User$walletsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$accountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Wallet
+   * Select specific fields to fetch from the Account
    */
-  select?: Prisma.WalletSelect<ExtArgs> | null
+  select?: Prisma.AccountSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Wallet
+   * Omit specific fields from the Account
    */
-  omit?: Prisma.WalletOmit<ExtArgs> | null
+  omit?: Prisma.AccountOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.WalletInclude<ExtArgs> | null
-  where?: Prisma.WalletWhereInput
-  orderBy?: Prisma.WalletOrderByWithRelationInput | Prisma.WalletOrderByWithRelationInput[]
-  cursor?: Prisma.WalletWhereUniqueInput
+  include?: Prisma.AccountInclude<ExtArgs> | null
+  where?: Prisma.AccountWhereInput
+  orderBy?: Prisma.AccountOrderByWithRelationInput | Prisma.AccountOrderByWithRelationInput[]
+  cursor?: Prisma.AccountWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.WalletScalarFieldEnum | Prisma.WalletScalarFieldEnum[]
+  distinct?: Prisma.AccountScalarFieldEnum | Prisma.AccountScalarFieldEnum[]
 }
 
 /**
@@ -2855,27 +2954,51 @@ export type User$categoriesArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * User.categoryRules
+ * User.tags
  */
-export type User$categoryRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$tagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the CategoryRule
+   * Select specific fields to fetch from the Tag
    */
-  select?: Prisma.CategoryRuleSelect<ExtArgs> | null
+  select?: Prisma.TagSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the CategoryRule
+   * Omit specific fields from the Tag
    */
-  omit?: Prisma.CategoryRuleOmit<ExtArgs> | null
+  omit?: Prisma.TagOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.CategoryRuleInclude<ExtArgs> | null
-  where?: Prisma.CategoryRuleWhereInput
-  orderBy?: Prisma.CategoryRuleOrderByWithRelationInput | Prisma.CategoryRuleOrderByWithRelationInput[]
-  cursor?: Prisma.CategoryRuleWhereUniqueInput
+  include?: Prisma.TagInclude<ExtArgs> | null
+  where?: Prisma.TagWhereInput
+  orderBy?: Prisma.TagOrderByWithRelationInput | Prisma.TagOrderByWithRelationInput[]
+  cursor?: Prisma.TagWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.CategoryRuleScalarFieldEnum | Prisma.CategoryRuleScalarFieldEnum[]
+  distinct?: Prisma.TagScalarFieldEnum | Prisma.TagScalarFieldEnum[]
+}
+
+/**
+ * User.rules
+ */
+export type User$rulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Rule
+   */
+  select?: Prisma.RuleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Rule
+   */
+  omit?: Prisma.RuleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RuleInclude<ExtArgs> | null
+  where?: Prisma.RuleWhereInput
+  orderBy?: Prisma.RuleOrderByWithRelationInput | Prisma.RuleOrderByWithRelationInput[]
+  cursor?: Prisma.RuleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RuleScalarFieldEnum | Prisma.RuleScalarFieldEnum[]
 }
 
 /**
@@ -2903,30 +3026,6 @@ export type User$recurringTransactionsArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
- * User.assets
- */
-export type User$assetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Asset
-   */
-  select?: Prisma.AssetSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Asset
-   */
-  omit?: Prisma.AssetOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AssetInclude<ExtArgs> | null
-  where?: Prisma.AssetWhereInput
-  orderBy?: Prisma.AssetOrderByWithRelationInput | Prisma.AssetOrderByWithRelationInput[]
-  cursor?: Prisma.AssetWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AssetScalarFieldEnum | Prisma.AssetScalarFieldEnum[]
-}
-
-/**
  * User.auditLogs
  */
 export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2948,6 +3047,30 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.netWorthSnapshots
+ */
+export type User$netWorthSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NetWorthSnapshot
+   */
+  select?: Prisma.NetWorthSnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NetWorthSnapshot
+   */
+  omit?: Prisma.NetWorthSnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NetWorthSnapshotInclude<ExtArgs> | null
+  where?: Prisma.NetWorthSnapshotWhereInput
+  orderBy?: Prisma.NetWorthSnapshotOrderByWithRelationInput | Prisma.NetWorthSnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.NetWorthSnapshotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NetWorthSnapshotScalarFieldEnum | Prisma.NetWorthSnapshotScalarFieldEnum[]
 }
 
 /**

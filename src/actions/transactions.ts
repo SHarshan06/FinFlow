@@ -1,14 +1,10 @@
-// transactions.ts
 "use server"
 
 import { prisma } from "@/src/lib/prisma"
 import { auth } from "@clerk/nextjs/server"
 import { serializeTransaction } from "@/src/lib/serializers"
-import type {
-  MoneyFlowPoint,
-  TransactionFilters,
-  TransactionFormData,
-} from "@/src/types/transactions"
+import { recordNetWorthSnapshot, backfillNetWorthSnapshots } from "@/src/actions/analytics"
+import type { TransactionFilters, TransactionFormData } from "@/src/types/transactions"
 
 // ─────────────────────────────────────────────
 // AUTH HELPER
@@ -22,25 +18,42 @@ async function getDbUser() {
 }
 
 // ─────────────────────────────────────────────
+// NET WORTH SYNC HELPER
+// ─────────────────────────────────────────────
+async function syncNetWorth(date: Date) {
+  const now   = new Date()
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+  const txDay = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
+
+  if (txDay === today) {
+    await recordNetWorthSnapshot()
+  } else {
+    await backfillNetWorthSnapshots(new Date(txDay))
+  }
+}
+
+// ─────────────────────────────────────────────
 // SHARED INCLUDE
 // ─────────────────────────────────────────────
 const TX_INCLUDE = {
-  category:  { include: { parent: true } },
-  wallet:    true,
-  toWallet:  true,
-  recurring: true,
+  category:    { include: { parent: true } },
+  account:     true,
+  toAccount:   true,
+  fromAccount: true,
+  recurring:   true,
+  tags:        { include: { tag: true } },
+  splits:      { include: { category: true } },
 } as const
 
 // ─────────────────────────────────────────────
-// INTERNAL VALIDATION HELPERS
+// VALIDATION HELPERS
 // ─────────────────────────────────────────────
-
 function parseAmount(raw: string | undefined | null, label = "Amount"): number {
   if (!raw || raw.trim() === "") throw new Error(`${label} is required`)
   const n = parseFloat(raw)
-  if (isNaN(n))     throw new Error(`${label} must be a number`)
-  if (n <= 0)       throw new Error(`${label} must be greater than zero`)
-  if (!isFinite(n)) throw new Error(`${label} is invalid`)
+  if (isNaN(n))            throw new Error(`${label} must be a number`)
+  if (n <= 0)              throw new Error(`${label} must be greater than zero`)
+  if (!isFinite(n))        throw new Error(`${label} is invalid`)
   if (n > 999_999_999_999) throw new Error(`${label} exceeds maximum allowed value`)
   return n
 }
@@ -54,12 +67,12 @@ function parseFee(raw: string | undefined | null): number {
   return n
 }
 
-async function requireWallet(walletId: string, userId: string, label = "Wallet") {
-  const wallet = await prisma.wallet.findFirst({
-    where: { id: walletId, userId, deletedAt: null },
+async function requireAccount(accountId: string, userId: string, label = "Account") {
+  const account = await prisma.account.findFirst({
+    where: { id: accountId, userId, deletedAt: null },
   })
-  if (!wallet) throw new Error(`${label} not found or access denied`)
-  return wallet
+  if (!account) throw new Error(`${label} not found or access denied`)
+  return account
 }
 
 async function requireCategory(
@@ -85,33 +98,32 @@ async function requireCategory(
 export async function getTransactions(filters?: TransactionFilters) {
   const user = await getDbUser()
 
-  if (filters?.walletId) {
-    await requireWallet(filters.walletId, user.id)
+  if (filters?.accountId) {
+    await requireAccount(filters.accountId, user.id)
   }
 
-  // Pass 1: lightweight fetch for running-balance walk
   const allTransactions = await prisma.transaction.findMany({
     where:   { userId: user.id, deletedAt: null },
     orderBy: [{ date: "asc" }, { createdAt: "asc" }],
     select: {
       id:             true,
-      walletId:       true,
+      accountId:      true,
       type:           true,
       amount:         true,
       transferFee:    true,
-      transferToId:   true,   // ← was toWalletId
-      transferFromId: true,   // ← was fromWalletId
+      transferToId:   true,
+      transferFromId: true,
       transferPairId: true,
     },
   })
 
-  const wallets = await prisma.wallet.findMany({
+  const accounts = await prisma.account.findMany({
     where:  { userId: user.id, deletedAt: null },
     select: { id: true, balance: true },
   })
 
   const runningBalance = new Map<string, number>(
-    wallets.map(w => [w.id, w.balance.toNumber()])
+    accounts.map(a => [a.id, a.balance.toNumber()])
   )
   const balanceBefore = new Map<string, number>()
   const balanceAfter  = new Map<string, number>()
@@ -119,7 +131,7 @@ export async function getTransactions(filters?: TransactionFilters) {
   for (const tx of [...allTransactions].reverse()) {
     const amount = tx.amount.toNumber()
     const fee    = tx.transferFee?.toNumber() ?? 0
-    const after  = runningBalance.get(tx.walletId) ?? 0
+    const after  = runningBalance.get(tx.accountId) ?? 0
 
     balanceAfter.set(tx.id, after)
 
@@ -127,26 +139,24 @@ export async function getTransactions(filters?: TransactionFilters) {
     if (tx.type === "INCOME")  before = after - amount
     if (tx.type === "EXPENSE") before = after + amount
     if (tx.type === "TRANSFER") {
-      // Outgoing leg: has BOTH transferFromId and transferToId
-      const isOutgoing = !!tx.transferFromId && !!tx.transferToId
+      const isOutgoing = tx.accountId === tx.transferFromId
       before = isOutgoing ? after + amount + fee : after - amount
     }
 
     balanceBefore.set(tx.id, before)
-    runningBalance.set(tx.walletId, before)
+    runningBalance.set(tx.accountId, before)
   }
 
-  // Pass 2: filtered fetch with full relations
   const transactions = await prisma.transaction.findMany({
     where: {
       userId:    user.id,
       deletedAt: null,
       ...(filters?.type       && { type: filters.type }),
-      ...(filters?.walletId   && { walletId: filters.walletId }),
+      ...(filters?.status     && { status: filters.status }),
+      ...(filters?.accountId  && { accountId: filters.accountId }),
       ...(filters?.categoryId && { categoryId: filters.categoryId }),
-      ...(filters?.search     && {
-        name: { contains: filters.search, mode: "insensitive" },
-      }),
+      ...(filters?.tagId      && { tags: { some: { tagId: filters.tagId } } }),
+      ...(filters?.search     && { name: { contains: filters.search, mode: "insensitive" } }),
       ...((filters?.dateFrom || filters?.dateTo) && {
         date: {
           ...(filters.dateFrom && { gte: new Date(filters.dateFrom) }),
@@ -167,132 +177,66 @@ export async function getTransactions(filters?: TransactionFilters) {
   )
 }
 
-export async function getTransactionSummary(
-  filters?: Pick<TransactionFilters, "walletId" | "dateFrom" | "dateTo">
-) {
-  const user = await getDbUser()
-
-  if (filters?.walletId) {
-    await requireWallet(filters.walletId, user.id)
-  }
-
-  const dateFilter =
-    filters?.dateFrom || filters?.dateTo
-      ? {
-          date: {
-            ...(filters.dateFrom && { gte: new Date(filters.dateFrom) }),
-            ...(filters.dateTo   && { lte: new Date(filters.dateTo) }),
-          },
-        }
-      : {}
-
-  const [income, expenses] = await Promise.all([
-    prisma.transaction.aggregate({
-      where: {
-        userId:    user.id,
-        deletedAt: null,
-        type:      "INCOME",
-        ...(filters?.walletId && { walletId: filters.walletId }),
-        ...dateFilter,
-      },
-      _sum: { amount: true },
-    }),
-    prisma.transaction.aggregate({
-      where: {
-        userId:    user.id,
-        deletedAt: null,
-        type:      "EXPENSE",
-        ...(filters?.walletId && { walletId: filters.walletId }),
-        ...dateFilter,
-      },
-      _sum: { amount: true },
-    }),
-  ])
-
-  const totalIncome   = income._sum.amount?.toNumber()   ?? 0
-  const totalExpenses = expenses._sum.amount?.toNumber() ?? 0
-
-  return { totalIncome, totalExpenses, net: totalIncome - totalExpenses }
-}
-
-export async function getMoneyFlow(): Promise<MoneyFlowPoint[]> {
-  const user = await getDbUser()
-
-  const sixMonthsAgo = new Date()
-  sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 5)
-  sixMonthsAgo.setDate(1)
-
-  const transactions = await prisma.transaction.findMany({
-    where: {
-      userId:    user.id,
-      deletedAt: null,
-      type:      { in: ["INCOME", "EXPENSE"] },
-      date:      { gte: sixMonthsAgo },
-    },
-    select: { type: true, amount: true, date: true },
-  })
-
-  const map = new Map<string, { income: number; expenses: number }>()
-
-  for (const tx of transactions) {
-    const key   = new Date(tx.date).toLocaleString("default", { month: "short" })
-    const entry = map.get(key) ?? { income: 0, expenses: 0 }
-    const amt   = tx.amount.toNumber()
-    if (tx.type === "INCOME") entry.income   += amt
-    else                      entry.expenses += amt
-    map.set(key, entry)
-  }
-
-  const months: MoneyFlowPoint[] = []
-  for (let i = 5; i >= 0; i--) {
-    const d     = new Date()
-    d.setMonth(d.getMonth() - i)
-    const label = d.toLocaleString("default", { month: "short" })
-    const entry = map.get(label) ?? { income: 0, expenses: 0 }
-    months.push({ month: label, income: entry.income, expenses: entry.expenses })
-  }
-
-  return months
-}
-
 // ─────────────────────────────────────────────
 // CREATE
 // ─────────────────────────────────────────────
 export async function createTransaction(data: TransactionFormData) {
-  if (!data.type)     throw new Error("Transaction type is required")
-  if (!data.walletId) throw new Error("Wallet is required")
-  if (!data.date)     throw new Error("Date is required")
+  if (!data.type)      throw new Error("Transaction type is required")
+  if (!data.accountId) throw new Error("Account is required")
+  if (!data.date)      throw new Error("Date is required")
 
   const user   = await getDbUser()
   const amount = parseAmount(data.amount)
+  await requireAccount(data.accountId, user.id)
 
-  const wallet = await requireWallet(data.walletId, user.id)
-
-  if (data.type === "TRANSFER") return createTransfer(user.id, data, amount)
+  if (data.type === "TRANSFER") {
+    const result = await createTransfer(user.id, data, amount)
+    await syncNetWorth(new Date(data.date))
+    return result
+  }
 
   const type = data.type as "INCOME" | "EXPENSE"
 
-  if (!data.categoryId) throw new Error("Category is required")
-  await requireCategory(data.categoryId, type, user.id)
+  if (!data.categoryId && (!data.splits || data.splits.length === 0))
+    throw new Error("Category is required")
+  if (data.categoryId) await requireCategory(data.categoryId, type, user.id)
+
+  if (data.splits?.length) {
+    const splitsTotal = data.splits.reduce((s, sp) => s + parseFloat(sp.amount || "0"), 0)
+    if (Math.abs(splitsTotal - amount) > 0.01)
+      throw new Error("Split amounts must add up to the transaction amount")
+  }
 
   const tx = await prisma.$transaction(async (db) => {
     const transaction = await db.transaction.create({
       data: {
         userId:     user.id,
-        walletId:   data.walletId,
-        categoryId: data.categoryId,
+        accountId:  data.accountId,
+        categoryId: data.categoryId || null,
         type,
-        name:       data.name     || null,
+        name:       data.name || null,
         amount,
-        note:       data.note     || null,
+        note:       data.note || null,
         date:       new Date(data.date),
-        currency:   wallet.currency,  // ← required field
+        status:     data.status ?? "PENDING",
+        ...(data.tagIds?.length && {
+          tags: { create: data.tagIds.map(tagId => ({ tagId })) },
+        }),
+        ...(data.splits?.length && {
+          splits: {
+            create: data.splits.map(sp => ({
+              categoryId: sp.categoryId || null,
+              amount:     parseFloat(sp.amount),
+              note:       sp.note || null,
+            })),
+          },
+        }),
       },
       include: TX_INCLUDE,
     })
 
-    await db.wallet.update({
-      where: { id: data.walletId },
+    await db.account.update({
+      where: { id: data.accountId },
       data:  { balance: { [type === "INCOME" ? "increment" : "decrement"]: amount } },
     })
 
@@ -309,43 +253,37 @@ export async function createTransaction(data: TransactionFormData) {
     return transaction
   })
 
+  await syncNetWorth(new Date(data.date))
+
   return serializeTransaction(tx)
 }
 
-async function createTransfer(
-  userId: string,
-  data: TransactionFormData,
-  amount: number,
-) {
-  if (!data.toWalletId) throw new Error("Destination wallet is required")
-  if (data.walletId === data.toWalletId)
-    throw new Error("Source and destination wallets must be different")
+async function createTransfer(userId: string, data: TransactionFormData, amount: number) {
+  if (!data.toAccountId) throw new Error("Destination account is required")
+  if (data.accountId === data.toAccountId)
+    throw new Error("Source and destination accounts must be different")
 
-  const [fromWallet, toWallet] = await Promise.all([
-    requireWallet(data.walletId,   userId, "Source wallet"),
-    requireWallet(data.toWalletId, userId, "Destination wallet"),
+  await Promise.all([
+    requireAccount(data.accountId,   userId, "Source account"),
+    requireAccount(data.toAccountId, userId, "Destination account"),
   ])
 
-  const fee            = parseFee(data.transferFee)
-  const amountReceived = data.amountReceived
-    ? parseAmount(data.amountReceived, "Amount received")
-    : amount
+  const fee = parseFee(data.transferFee)
 
   const [outTx] = await prisma.$transaction(async (db) => {
     const outgoing = await db.transaction.create({
       data: {
         userId,
-        walletId:       data.walletId,
+        accountId:      data.accountId,
         type:           "TRANSFER",
         name:           data.name || "Transfer",
         amount,
-        amountReceived,
         transferFee:    fee || null,
         note:           data.note || null,
         date:           new Date(data.date),
-        currency:       fromWallet.currency,  // ← required field
-        transferFromId: data.walletId,        // ← was fromWalletId
-        transferToId:   data.toWalletId,      // ← was toWalletId
+        transferFromId: data.accountId,
+        transferToId:   data.toAccountId,
+        status:         "PENDING",
       },
       include: TX_INCLUDE,
     })
@@ -353,16 +291,16 @@ async function createTransfer(
     const incoming = await db.transaction.create({
       data: {
         userId,
-        walletId:       data.toWalletId,
+        accountId:      data.toAccountId,
         type:           "TRANSFER",
         name:           data.name || "Transfer",
-        amount:         amountReceived,
+        amount,
         note:           data.note || null,
         date:           new Date(data.date),
-        currency:       toWallet.currency,    // ← required field
-        transferFromId: data.walletId,        // ← was fromWalletId
-        transferToId:   data.toWalletId,      // ← was toWalletId
+        transferFromId: data.accountId,
+        transferToId:   data.toAccountId,
         transferPairId: outgoing.id,
+        status:         "PENDING",
       },
       include: TX_INCLUDE,
     })
@@ -372,13 +310,13 @@ async function createTransfer(
       data:  { transferPairId: incoming.id },
     })
 
-    await db.wallet.update({
-      where: { id: data.walletId },
+    await db.account.update({
+      where: { id: data.accountId },
       data:  { balance: { decrement: amount + fee } },
     })
-    await db.wallet.update({
-      where: { id: data.toWalletId },
-      data:  { balance: { increment: amountReceived } },
+    await db.account.update({
+      where: { id: data.toAccountId },
+      data:  { balance: { increment: amount } },
     })
 
     await db.auditLog.create({
@@ -400,10 +338,7 @@ async function createTransfer(
 // ─────────────────────────────────────────────
 // UPDATE
 // ─────────────────────────────────────────────
-export async function updateTransaction(
-  id: string,
-  data: Partial<TransactionFormData>,
-) {
+export async function updateTransaction(id: string, data: Partial<TransactionFormData>) {
   const user = await getDbUser()
 
   const existing = await prisma.transaction.findFirst({
@@ -424,43 +359,61 @@ export async function updateTransaction(
 
   const incomingCategoryId =
     data.categoryId !== undefined ? data.categoryId : existing.categoryId
-  if (!incomingCategoryId) throw new Error("Category is required")
-  await requireCategory(incomingCategoryId, newType, user.id)
+  if (!incomingCategoryId && (!data.splits || data.splits.length === 0))
+    throw new Error("Category is required")
+  if (incomingCategoryId) await requireCategory(incomingCategoryId, newType, user.id)
+
+  if (data.splits?.length) {
+    const appliedAmount = newAmount ?? existing.amount.toNumber()
+    const splitsTotal = data.splits.reduce((s, sp) => s + parseFloat(sp.amount || "0"), 0)
+    if (Math.abs(splitsTotal - appliedAmount) > 0.01)
+      throw new Error("Split amounts must add up to the transaction amount")
+  }
 
   const tx = await prisma.$transaction(async (db) => {
-    await db.wallet.update({
-      where: { id: existing.walletId },
-      data: {
-        balance: {
-          [existing.type === "INCOME" ? "decrement" : "increment"]: existing.amount,
-        },
-      },
+    await db.account.update({
+      where: { id: existing.accountId },
+      data:  { balance: { [existing.type === "INCOME" ? "decrement" : "increment"]: existing.amount } },
     })
+
+    if (data.tagIds !== undefined) {
+      await db.transactionTag.deleteMany({ where: { transactionId: id } })
+    }
+    if (data.splits !== undefined) {
+      await db.transactionSplit.deleteMany({ where: { transactionId: id } })
+    }
 
     const updated = await db.transaction.update({
       where: { id },
       data: {
         type: newType,
-        ...(data.name !== undefined          && { name:       data.name || null }),
-        ...(incomingCategoryId !== undefined  && { categoryId: incomingCategoryId || null }),
-        ...(data.note !== undefined           && { note:       data.note || null }),
-        ...(data.date                         && { date:       new Date(data.date) }),
-        ...(newAmount !== null                && { amount:     newAmount }),
-        ...((data.type || data.categoryId !== undefined) && {
-          isCategoryConfirmed: false,
+        ...(data.name !== undefined           && { name:       data.name || null }),
+        ...(incomingCategoryId !== undefined   && { categoryId: incomingCategoryId || null }),
+        ...(data.note !== undefined            && { note:       data.note || null }),
+        ...(data.date                          && { date:       new Date(data.date) }),
+        ...(newAmount !== null                 && { amount:     newAmount }),
+        ...(data.status                        && { status:     data.status }),
+        ...((data.type || data.categoryId !== undefined) && { isCategoryConfirmed: false }),
+        ...(data.tagIds?.length && {
+          tags: { create: data.tagIds.map(tagId => ({ tagId })) },
+        }),
+        ...(data.splits?.length && {
+          splits: {
+            create: data.splits.map(sp => ({
+              categoryId: sp.categoryId || null,
+              amount:     parseFloat(sp.amount),
+              note:       sp.note || null,
+            })),
+          },
         }),
       },
       include: TX_INCLUDE,
     })
 
     const appliedAmount = newAmount ?? existing.amount.toNumber()
-    await db.wallet.update({
-      where: { id: existing.walletId },
-      data: {
-        balance: {
-          [newType === "INCOME" ? "increment" : "decrement"]: appliedAmount,
-        },
-      },
+    await db.account.update({
+      where: { id: existing.accountId },
+      data:  { balance: { [newType === "INCOME" ? "increment" : "decrement"]: appliedAmount } },
     })
 
     await db.auditLog.create({
@@ -479,12 +432,18 @@ export async function updateTransaction(
     return updated
   })
 
+  // Use the earlier of old/new date so both ranges get corrected
+  const earliestDate = new Date(Math.min(
+    new Date(existing.date).getTime(),
+    data.date ? new Date(data.date).getTime() : new Date(existing.date).getTime(),
+  ))
+  await syncNetWorth(earliestDate)
+
   return serializeTransaction(tx)
 }
 
 async function updateTransfer(
   id: string,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   existing: any,
   data: Partial<TransactionFormData>,
   userId: string,
@@ -496,43 +455,20 @@ async function updateTransfer(
   })
   if (!paired) throw new Error("Paired transfer leg not found or already deleted")
 
-  // Outgoing leg has BOTH transferFromId and transferToId
-  const isExistingOutgoing = !!existing.transferToId && !!existing.transferFromId
+  const isExistingOutgoing = existing.accountId === existing.transferFromId
   const outgoing = isExistingOutgoing ? existing : paired
   const incoming = isExistingOutgoing ? paired   : existing
 
-  const oldAmount         = outgoing.amount.toNumber()                      as number
-  const oldFee            = outgoing.transferFee?.toNumber()      ?? 0      as number
-  const oldAmountReceived = outgoing.amountReceived?.toNumber()   ?? oldAmount as number
-
-  const newAmount         = data.amount
-    ? parseAmount(data.amount)
-    : oldAmount
-  const newFee            = data.transferFee !== undefined
-    ? parseFee(data.transferFee)
-    : oldFee
-  const newAmountReceived = data.amountReceived
-    ? parseAmount(data.amountReceived, "Amount received")
-    : (data.amount ? newAmount : oldAmountReceived)
+  const oldAmount = outgoing.amount.toNumber()
+  const oldFee    = outgoing.transferFee?.toNumber() ?? 0
+  const newAmount = data.amount      ? parseAmount(data.amount)      : oldAmount
+  const newFee    = data.transferFee !== undefined ? parseFee(data.transferFee) : oldFee
 
   const tx = await prisma.$transaction(async (db) => {
-    await db.wallet.update({
-      where: { id: outgoing.walletId },
-      data:  { balance: { increment: oldAmount + oldFee } },
-    })
-    await db.wallet.update({
-      where: { id: incoming.walletId },
-      data:  { balance: { decrement: oldAmountReceived } },
-    })
-
-    await db.wallet.update({
-      where: { id: outgoing.walletId },
-      data:  { balance: { decrement: newAmount + newFee } },
-    })
-    await db.wallet.update({
-      where: { id: incoming.walletId },
-      data:  { balance: { increment: newAmountReceived } },
-    })
+    await db.account.update({ where: { id: outgoing.accountId }, data: { balance: { increment: oldAmount + oldFee } } })
+    await db.account.update({ where: { id: incoming.accountId }, data: { balance: { decrement: oldAmount } } })
+    await db.account.update({ where: { id: outgoing.accountId }, data: { balance: { decrement: newAmount + newFee } } })
+    await db.account.update({ where: { id: incoming.accountId }, data: { balance: { increment: newAmount } } })
 
     const updatedOutgoing = await db.transaction.update({
       where: { id: outgoing.id },
@@ -540,9 +476,8 @@ async function updateTransfer(
         ...(data.name !== undefined && { name: data.name || outgoing.name }),
         ...(data.note !== undefined && { note: data.note || null }),
         ...(data.date              && { date: new Date(data.date) }),
-        amount:         newAmount,
-        transferFee:    newFee || null,
-        amountReceived: newAmountReceived,
+        amount:      newAmount,
+        transferFee: newFee || null,
       },
       include: TX_INCLUDE,
     })
@@ -553,7 +488,7 @@ async function updateTransfer(
         ...(data.name !== undefined && { name: data.name || incoming.name }),
         ...(data.note !== undefined && { note: data.note || null }),
         ...(data.date              && { date: new Date(data.date) }),
-        amount: newAmountReceived,
+        amount: newAmount,
       },
     })
 
@@ -564,8 +499,8 @@ async function updateTransfer(
         entityId: outgoing.id,
         action:   "UPDATE",
         diff: {
-          before: { amount: oldAmount, fee: oldFee, amountReceived: oldAmountReceived },
-          after:  { amount: newAmount, fee: newFee, amountReceived: newAmountReceived },
+          before: { amount: oldAmount, fee: oldFee },
+          after:  { amount: newAmount, fee: newFee },
         },
       },
     })
@@ -573,11 +508,17 @@ async function updateTransfer(
     return updatedOutgoing
   })
 
+  const earliestDate = new Date(Math.min(
+    new Date(existing.date).getTime(),
+    data.date ? new Date(data.date).getTime() : new Date(existing.date).getTime(),
+  ))
+  await syncNetWorth(earliestDate)
+
   return serializeTransaction(tx)
 }
 
 // ─────────────────────────────────────────────
-// DELETE (soft delete)
+// DELETE
 // ─────────────────────────────────────────────
 export async function deleteTransaction(id: string) {
   const user = await getDbUser()
@@ -590,45 +531,27 @@ export async function deleteTransaction(id: string) {
   await prisma.$transaction(async (db) => {
     if (existing.type === "TRANSFER" && existing.transferPairId) {
       const pairedId = existing.transferPairId
-      const paired   = await db.transaction.findFirst({
-        where: { id: pairedId, deletedAt: null },
-      })
+      const paired   = await db.transaction.findFirst({ where: { id: pairedId, deletedAt: null } })
 
-      // Outgoing leg has BOTH transferFromId and transferToId
-      const isExistingOutgoing = !!existing.transferToId && !!existing.transferFromId
+      const isExistingOutgoing = existing.accountId === existing.transferFromId
       const outgoing = isExistingOutgoing ? existing : paired
       const incoming = isExistingOutgoing ? paired   : existing
 
       if (outgoing && incoming) {
-        const sentAmount     = outgoing.amount.toNumber()
-        const receivedAmount = outgoing.amountReceived?.toNumber() ?? sentAmount
-        const fee            = outgoing.transferFee?.toNumber()    ?? 0
-
-        await db.wallet.update({
-          where: { id: outgoing.walletId },
-          data:  { balance: { increment: sentAmount + fee } },
-        })
-        await db.wallet.update({
-          where: { id: incoming.walletId },
-          data:  { balance: { decrement: receivedAmount } },
-        })
+        const sentAmount = outgoing.amount.toNumber()
+        const fee        = outgoing.transferFee?.toNumber() ?? 0
+        await db.account.update({ where: { id: outgoing.accountId }, data: { balance: { increment: sentAmount + fee } } })
+        await db.account.update({ where: { id: incoming.accountId }, data: { balance: { decrement: sentAmount } } })
       }
 
       await db.transaction.updateMany({
-        where: {
-          id:        { in: [id, pairedId] },
-          deletedAt: null,
-        },
-        data: { deletedAt: new Date() },
+        where: { id: { in: [id, pairedId] }, deletedAt: null },
+        data:  { deletedAt: new Date() },
       })
     } else {
-      await db.wallet.update({
-        where: { id: existing.walletId },
-        data: {
-          balance: {
-            [existing.type === "INCOME" ? "decrement" : "increment"]: existing.amount,
-          },
-        },
+      await db.account.update({
+        where: { id: existing.accountId },
+        data:  { balance: { [existing.type === "INCOME" ? "decrement" : "increment"]: existing.amount } },
       })
       await db.transaction.update({
         where: { id },
@@ -646,4 +569,6 @@ export async function deleteTransaction(id: string) {
       },
     })
   })
+
+  await syncNetWorth(new Date(existing.date))
 }

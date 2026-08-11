@@ -8,14 +8,16 @@ export interface DisplayRow {
   amount:          number
   date:            Date | string
   category:        SerializedTransaction["category"]
-  wallet:          SerializedTransaction["wallet"]
-  toWallet:        SerializedTransaction["wallet"] | null
+  account:         SerializedTransaction["account"]
+  toAccount:       SerializedTransaction["account"] | null
   note?:           string | null
   transferFee?:    number | null
-  amountReceived?: number | null
   originalAmount?: number | null
   finalAmount?:    number | null
   recurringId?:    string | null
+  status:          SerializedTransaction["status"]
+  tags:            SerializedTransaction["tags"]
+  splits:          SerializedTransaction["splits"]
 }
 
 export function buildDisplayRows(transactions: SerializedTransaction[]): DisplayRow[] {
@@ -30,7 +32,6 @@ export function buildDisplayRows(transactions: SerializedTransaction[]): Display
       if (pair) {
         seen.add(tx.id)
         seen.add(pair.id)
-        // Outgoing leg has BOTH transferFromId and transferToId set
         const from = (tx.transferFromId && tx.transferToId) ? tx : pair
         rows.push({
           id:             from.id,
@@ -39,14 +40,16 @@ export function buildDisplayRows(transactions: SerializedTransaction[]): Display
           amount:         from.amount,
           date:           from.date,
           category:       null,
-          wallet:         from.wallet,
-          toWallet:       from.toWallet,
+          account:        from.account,
+          toAccount:      from.toAccount,
           note:           from.note,
           transferFee:    from.transferFee,
-          amountReceived: from.amountReceived,
           originalAmount: from.originalAmount,
           finalAmount:    from.finalAmount,
           recurringId:    from.recurringId,
+          status:         from.status,
+          tags:           from.tags,
+          splits:         from.splits,
         })
         continue
       }
@@ -60,14 +63,16 @@ export function buildDisplayRows(transactions: SerializedTransaction[]): Display
       amount:         tx.amount,
       date:           tx.date,
       category:       tx.category,
-      wallet:         tx.wallet,
-      toWallet:       null,
+      account:        tx.account,
+      toAccount:      null,
       note:           tx.note,
       transferFee:    null,
-      amountReceived: null,
       originalAmount: tx.originalAmount,
       finalAmount:    tx.finalAmount,
       recurringId:    tx.recurringId,
+      status:         tx.status,
+      tags:           tx.tags,
+      splits:         tx.splits,
     })
   }
 
@@ -76,17 +81,23 @@ export function buildDisplayRows(transactions: SerializedTransaction[]): Display
 
 export function txToFormData(tx: SerializedTransaction): TransactionFormData {
   return {
-    type:           tx.type,
-    name:           tx.name           ?? "",
-    amount:         String(tx.amount),
-    walletId:       tx.walletId,
-    categoryId:     tx.categoryId     ?? "",
-    date:           tx.date instanceof Date
-                      ? tx.date.toISOString().split("T")[0]
-                      : String(tx.date).split("T")[0],
-    note:           tx.note           ?? "",
-    toWalletId:     tx.transferToId   ?? "",
-    transferFee:    tx.transferFee    ? String(tx.transferFee)    : "",
-    amountReceived: tx.amountReceived ? String(tx.amountReceived) : "",
+    type:        tx.type,
+    name:        tx.name        ?? "",
+    amount:      String(tx.amount),
+    accountId:   tx.type === "TRANSFER" ? (tx.transferFromId ?? tx.accountId) : tx.accountId,
+    categoryId:  tx.categoryId  ?? "",
+    date:        tx.date instanceof Date
+                   ? tx.date.toISOString().split("T")[0]
+                   : String(tx.date).split("T")[0],
+    note:        tx.note        ?? "",
+    status:      tx.status,
+    toAccountId: tx.transferToId ?? "",
+    transferFee: tx.transferFee ? String(tx.transferFee) : "",
+    tagIds:      tx.tags?.map(t => t.id)  ?? [],
+    splits:      tx.splits?.map(sp => ({
+      categoryId: sp.categoryId ?? undefined,
+      amount:     String(sp.amount),
+      note:       sp.note ?? undefined,
+    })) ?? [],
   }
 }

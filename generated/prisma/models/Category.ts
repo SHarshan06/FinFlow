@@ -20,8 +20,18 @@ export type CategoryModel = runtime.Types.Result.DefaultSelection<Prisma.$Catego
 
 export type AggregateCategory = {
   _count: CategoryCountAggregateOutputType | null
+  _avg: CategoryAvgAggregateOutputType | null
+  _sum: CategorySumAggregateOutputType | null
   _min: CategoryMinAggregateOutputType | null
   _max: CategoryMaxAggregateOutputType | null
+}
+
+export type CategoryAvgAggregateOutputType = {
+  sortOrder: number | null
+}
+
+export type CategorySumAggregateOutputType = {
+  sortOrder: number | null
 }
 
 export type CategoryMinAggregateOutputType = {
@@ -33,6 +43,7 @@ export type CategoryMinAggregateOutputType = {
   type: $Enums.CategoryType | null
   isArchived: boolean | null
   isSystem: boolean | null
+  sortOrder: number | null
   parentId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -47,6 +58,7 @@ export type CategoryMaxAggregateOutputType = {
   type: $Enums.CategoryType | null
   isArchived: boolean | null
   isSystem: boolean | null
+  sortOrder: number | null
   parentId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,12 +73,21 @@ export type CategoryCountAggregateOutputType = {
   type: number
   isArchived: number
   isSystem: number
+  sortOrder: number
   parentId: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type CategoryAvgAggregateInputType = {
+  sortOrder?: true
+}
+
+export type CategorySumAggregateInputType = {
+  sortOrder?: true
+}
 
 export type CategoryMinAggregateInputType = {
   id?: true
@@ -77,6 +98,7 @@ export type CategoryMinAggregateInputType = {
   type?: true
   isArchived?: true
   isSystem?: true
+  sortOrder?: true
   parentId?: true
   createdAt?: true
   updatedAt?: true
@@ -91,6 +113,7 @@ export type CategoryMaxAggregateInputType = {
   type?: true
   isArchived?: true
   isSystem?: true
+  sortOrder?: true
   parentId?: true
   createdAt?: true
   updatedAt?: true
@@ -105,6 +128,7 @@ export type CategoryCountAggregateInputType = {
   type?: true
   isArchived?: true
   isSystem?: true
+  sortOrder?: true
   parentId?: true
   createdAt?: true
   updatedAt?: true
@@ -149,6 +173,18 @@ export type CategoryAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: CategoryAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CategorySumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: CategoryMinAggregateInputType
@@ -179,6 +215,8 @@ export type CategoryGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   _count?: CategoryCountAggregateInputType | true
+  _avg?: CategoryAvgAggregateInputType
+  _sum?: CategorySumAggregateInputType
   _min?: CategoryMinAggregateInputType
   _max?: CategoryMaxAggregateInputType
 }
@@ -192,10 +230,13 @@ export type CategoryGroupByOutputType = {
   type: $Enums.CategoryType
   isArchived: boolean
   isSystem: boolean
+  sortOrder: number
   parentId: string | null
   createdAt: Date
   updatedAt: Date
   _count: CategoryCountAggregateOutputType | null
+  _avg: CategoryAvgAggregateOutputType | null
+  _sum: CategorySumAggregateOutputType | null
   _min: CategoryMinAggregateOutputType | null
   _max: CategoryMaxAggregateOutputType | null
 }
@@ -227,6 +268,7 @@ export type CategoryWhereInput = {
   type?: Prisma.EnumCategoryTypeFilter<"Category"> | $Enums.CategoryType
   isArchived?: Prisma.BoolFilter<"Category"> | boolean
   isSystem?: Prisma.BoolFilter<"Category"> | boolean
+  sortOrder?: Prisma.IntFilter<"Category"> | number
   parentId?: Prisma.StringNullableFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
@@ -234,9 +276,10 @@ export type CategoryWhereInput = {
   parent?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   children?: Prisma.CategoryListRelationFilter
   transactions?: Prisma.TransactionListRelationFilter
+  transactionSplits?: Prisma.TransactionSplitListRelationFilter
   budgets?: Prisma.BudgetListRelationFilter
   goals?: Prisma.GoalListRelationFilter
-  rules?: Prisma.CategoryRuleListRelationFilter
+  ruleActions?: Prisma.RuleActionListRelationFilter
   recurringTransactions?: Prisma.RecurringTransactionListRelationFilter
 }
 
@@ -249,6 +292,7 @@ export type CategoryOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   parentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -256,15 +300,16 @@ export type CategoryOrderByWithRelationInput = {
   parent?: Prisma.CategoryOrderByWithRelationInput
   children?: Prisma.CategoryOrderByRelationAggregateInput
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
+  transactionSplits?: Prisma.TransactionSplitOrderByRelationAggregateInput
   budgets?: Prisma.BudgetOrderByRelationAggregateInput
   goals?: Prisma.GoalOrderByRelationAggregateInput
-  rules?: Prisma.CategoryRuleOrderByRelationAggregateInput
+  ruleActions?: Prisma.RuleActionOrderByRelationAggregateInput
   recurringTransactions?: Prisma.RecurringTransactionOrderByRelationAggregateInput
 }
 
 export type CategoryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  userId_name?: Prisma.CategoryUserIdNameCompoundUniqueInput
+  userId_parentId_name?: Prisma.CategoryUserIdParentIdNameCompoundUniqueInput
   AND?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[]
   OR?: Prisma.CategoryWhereInput[]
   NOT?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[]
@@ -275,6 +320,7 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.EnumCategoryTypeFilter<"Category"> | $Enums.CategoryType
   isArchived?: Prisma.BoolFilter<"Category"> | boolean
   isSystem?: Prisma.BoolFilter<"Category"> | boolean
+  sortOrder?: Prisma.IntFilter<"Category"> | number
   parentId?: Prisma.StringNullableFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
@@ -282,11 +328,12 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<{
   parent?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   children?: Prisma.CategoryListRelationFilter
   transactions?: Prisma.TransactionListRelationFilter
+  transactionSplits?: Prisma.TransactionSplitListRelationFilter
   budgets?: Prisma.BudgetListRelationFilter
   goals?: Prisma.GoalListRelationFilter
-  rules?: Prisma.CategoryRuleListRelationFilter
+  ruleActions?: Prisma.RuleActionListRelationFilter
   recurringTransactions?: Prisma.RecurringTransactionListRelationFilter
-}, "id" | "userId_name">
+}, "id" | "userId_parentId_name">
 
 export type CategoryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -297,12 +344,15 @@ export type CategoryOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   parentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CategoryCountOrderByAggregateInput
+  _avg?: Prisma.CategoryAvgOrderByAggregateInput
   _max?: Prisma.CategoryMaxOrderByAggregateInput
   _min?: Prisma.CategoryMinOrderByAggregateInput
+  _sum?: Prisma.CategorySumOrderByAggregateInput
 }
 
 export type CategoryScalarWhereWithAggregatesInput = {
@@ -317,6 +367,7 @@ export type CategoryScalarWhereWithAggregatesInput = {
   type?: Prisma.EnumCategoryTypeWithAggregatesFilter<"Category"> | $Enums.CategoryType
   isArchived?: Prisma.BoolWithAggregatesFilter<"Category"> | boolean
   isSystem?: Prisma.BoolWithAggregatesFilter<"Category"> | boolean
+  sortOrder?: Prisma.IntWithAggregatesFilter<"Category"> | number
   parentId?: Prisma.StringNullableWithAggregatesFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Category"> | Date | string
@@ -330,15 +381,17 @@ export type CategoryCreateInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutCategoryInput
 }
 
@@ -351,14 +404,16 @@ export type CategoryUncheckedCreateInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -370,15 +425,17 @@ export type CategoryUpdateInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutCategoryNestedInput
 }
 
@@ -391,14 +448,16 @@ export type CategoryUncheckedUpdateInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -411,6 +470,7 @@ export type CategoryCreateManyInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -424,6 +484,7 @@ export type CategoryUpdateManyMutationInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -437,6 +498,7 @@ export type CategoryUncheckedUpdateManyInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -457,8 +519,9 @@ export type CategoryNullableScalarRelationFilter = {
   isNot?: Prisma.CategoryWhereInput | null
 }
 
-export type CategoryUserIdNameCompoundUniqueInput = {
+export type CategoryUserIdParentIdNameCompoundUniqueInput = {
   userId: string
+  parentId: string
   name: string
 }
 
@@ -471,9 +534,14 @@ export type CategoryCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type CategoryAvgOrderByAggregateInput = {
+  sortOrder?: Prisma.SortOrder
 }
 
 export type CategoryMaxOrderByAggregateInput = {
@@ -485,6 +553,7 @@ export type CategoryMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -499,9 +568,14 @@ export type CategoryMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type CategorySumOrderByAggregateInput = {
+  sortOrder?: Prisma.SortOrder
 }
 
 export type CategoryScalarRelationFilter = {
@@ -613,18 +687,20 @@ export type CategoryUncheckedUpdateManyWithoutParentNestedInput = {
   deleteMany?: Prisma.CategoryScalarWhereInput | Prisma.CategoryScalarWhereInput[]
 }
 
-export type CategoryCreateNestedOneWithoutRulesInput = {
-  create?: Prisma.XOR<Prisma.CategoryCreateWithoutRulesInput, Prisma.CategoryUncheckedCreateWithoutRulesInput>
-  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutRulesInput
+export type CategoryCreateNestedOneWithoutRuleActionsInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutRuleActionsInput, Prisma.CategoryUncheckedCreateWithoutRuleActionsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutRuleActionsInput
   connect?: Prisma.CategoryWhereUniqueInput
 }
 
-export type CategoryUpdateOneRequiredWithoutRulesNestedInput = {
-  create?: Prisma.XOR<Prisma.CategoryCreateWithoutRulesInput, Prisma.CategoryUncheckedCreateWithoutRulesInput>
-  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutRulesInput
-  upsert?: Prisma.CategoryUpsertWithoutRulesInput
+export type CategoryUpdateOneWithoutRuleActionsNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutRuleActionsInput, Prisma.CategoryUncheckedCreateWithoutRuleActionsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutRuleActionsInput
+  upsert?: Prisma.CategoryUpsertWithoutRuleActionsInput
+  disconnect?: Prisma.CategoryWhereInput | boolean
+  delete?: Prisma.CategoryWhereInput | boolean
   connect?: Prisma.CategoryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutRulesInput, Prisma.CategoryUpdateWithoutRulesInput>, Prisma.CategoryUncheckedUpdateWithoutRulesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutRuleActionsInput, Prisma.CategoryUpdateWithoutRuleActionsInput>, Prisma.CategoryUncheckedUpdateWithoutRuleActionsInput>
 }
 
 export type CategoryCreateNestedOneWithoutRecurringTransactionsInput = {
@@ -657,6 +733,22 @@ export type CategoryUpdateOneWithoutTransactionsNestedInput = {
   delete?: Prisma.CategoryWhereInput | boolean
   connect?: Prisma.CategoryWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutTransactionsInput, Prisma.CategoryUpdateWithoutTransactionsInput>, Prisma.CategoryUncheckedUpdateWithoutTransactionsInput>
+}
+
+export type CategoryCreateNestedOneWithoutTransactionSplitsInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutTransactionSplitsInput, Prisma.CategoryUncheckedCreateWithoutTransactionSplitsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutTransactionSplitsInput
+  connect?: Prisma.CategoryWhereUniqueInput
+}
+
+export type CategoryUpdateOneWithoutTransactionSplitsNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutTransactionSplitsInput, Prisma.CategoryUncheckedCreateWithoutTransactionSplitsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutTransactionSplitsInput
+  upsert?: Prisma.CategoryUpsertWithoutTransactionSplitsInput
+  disconnect?: Prisma.CategoryWhereInput | boolean
+  delete?: Prisma.CategoryWhereInput | boolean
+  connect?: Prisma.CategoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutTransactionSplitsInput, Prisma.CategoryUpdateWithoutTransactionSplitsInput>, Prisma.CategoryUncheckedUpdateWithoutTransactionSplitsInput>
 }
 
 export type CategoryCreateNestedOneWithoutBudgetsInput = {
@@ -697,14 +789,16 @@ export type CategoryCreateWithoutUserInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutCategoryInput
 }
 
@@ -716,14 +810,16 @@ export type CategoryUncheckedCreateWithoutUserInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -765,6 +861,7 @@ export type CategoryScalarWhereInput = {
   type?: Prisma.EnumCategoryTypeFilter<"Category"> | $Enums.CategoryType
   isArchived?: Prisma.BoolFilter<"Category"> | boolean
   isSystem?: Prisma.BoolFilter<"Category"> | boolean
+  sortOrder?: Prisma.IntFilter<"Category"> | number
   parentId?: Prisma.StringNullableFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
@@ -778,14 +875,16 @@ export type CategoryCreateWithoutChildrenInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutCategoryInput
 }
 
@@ -798,13 +897,15 @@ export type CategoryUncheckedCreateWithoutChildrenInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -821,14 +922,16 @@ export type CategoryCreateWithoutParentInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutCategoryInput
 }
 
@@ -841,13 +944,15 @@ export type CategoryUncheckedCreateWithoutParentInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -880,14 +985,16 @@ export type CategoryUpdateWithoutChildrenInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutCategoryNestedInput
 }
 
@@ -900,13 +1007,15 @@ export type CategoryUncheckedUpdateWithoutChildrenInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -926,7 +1035,7 @@ export type CategoryUpdateManyWithWhereWithoutParentInput = {
   data: Prisma.XOR<Prisma.CategoryUpdateManyMutationInput, Prisma.CategoryUncheckedUpdateManyWithoutParentInput>
 }
 
-export type CategoryCreateWithoutRulesInput = {
+export type CategoryCreateWithoutRuleActionsInput = {
   id?: string
   name: string
   icon?: string | null
@@ -934,18 +1043,20 @@ export type CategoryCreateWithoutRulesInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutCategoryInput
 }
 
-export type CategoryUncheckedCreateWithoutRulesInput = {
+export type CategoryUncheckedCreateWithoutRuleActionsInput = {
   id?: string
   userId: string
   name: string
@@ -954,33 +1065,35 @@ export type CategoryUncheckedCreateWithoutRulesInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutCategoryInput
 }
 
-export type CategoryCreateOrConnectWithoutRulesInput = {
+export type CategoryCreateOrConnectWithoutRuleActionsInput = {
   where: Prisma.CategoryWhereUniqueInput
-  create: Prisma.XOR<Prisma.CategoryCreateWithoutRulesInput, Prisma.CategoryUncheckedCreateWithoutRulesInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutRuleActionsInput, Prisma.CategoryUncheckedCreateWithoutRuleActionsInput>
 }
 
-export type CategoryUpsertWithoutRulesInput = {
-  update: Prisma.XOR<Prisma.CategoryUpdateWithoutRulesInput, Prisma.CategoryUncheckedUpdateWithoutRulesInput>
-  create: Prisma.XOR<Prisma.CategoryCreateWithoutRulesInput, Prisma.CategoryUncheckedCreateWithoutRulesInput>
+export type CategoryUpsertWithoutRuleActionsInput = {
+  update: Prisma.XOR<Prisma.CategoryUpdateWithoutRuleActionsInput, Prisma.CategoryUncheckedUpdateWithoutRuleActionsInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutRuleActionsInput, Prisma.CategoryUncheckedCreateWithoutRuleActionsInput>
   where?: Prisma.CategoryWhereInput
 }
 
-export type CategoryUpdateToOneWithWhereWithoutRulesInput = {
+export type CategoryUpdateToOneWithWhereWithoutRuleActionsInput = {
   where?: Prisma.CategoryWhereInput
-  data: Prisma.XOR<Prisma.CategoryUpdateWithoutRulesInput, Prisma.CategoryUncheckedUpdateWithoutRulesInput>
+  data: Prisma.XOR<Prisma.CategoryUpdateWithoutRuleActionsInput, Prisma.CategoryUncheckedUpdateWithoutRuleActionsInput>
 }
 
-export type CategoryUpdateWithoutRulesInput = {
+export type CategoryUpdateWithoutRuleActionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -988,18 +1101,20 @@ export type CategoryUpdateWithoutRulesInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutCategoryNestedInput
 }
 
-export type CategoryUncheckedUpdateWithoutRulesInput = {
+export type CategoryUncheckedUpdateWithoutRuleActionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1008,11 +1123,13 @@ export type CategoryUncheckedUpdateWithoutRulesInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutCategoryNestedInput
@@ -1026,15 +1143,17 @@ export type CategoryCreateWithoutRecurringTransactionsInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutRecurringTransactionsInput = {
@@ -1046,14 +1165,16 @@ export type CategoryUncheckedCreateWithoutRecurringTransactionsInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutRecurringTransactionsInput = {
@@ -1080,15 +1201,17 @@ export type CategoryUpdateWithoutRecurringTransactionsInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutRecurringTransactionsInput = {
@@ -1100,14 +1223,16 @@ export type CategoryUncheckedUpdateWithoutRecurringTransactionsInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateWithoutTransactionsInput = {
@@ -1118,14 +1243,16 @@ export type CategoryCreateWithoutTransactionsInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
+  transactionSplits?: Prisma.TransactionSplitCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutCategoryInput
 }
 
@@ -1138,13 +1265,15 @@ export type CategoryUncheckedCreateWithoutTransactionsInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -1172,14 +1301,16 @@ export type CategoryUpdateWithoutTransactionsInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
+  transactionSplits?: Prisma.TransactionSplitUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1192,13 +1323,115 @@ export type CategoryUncheckedUpdateWithoutTransactionsInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutCategoryNestedInput
+  recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryCreateWithoutTransactionSplitsInput = {
+  id?: string
+  name: string
+  icon?: string | null
+  color?: string | null
+  type?: $Enums.CategoryType
+  isArchived?: boolean
+  isSystem?: boolean
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCategoriesInput
+  parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CategoryCreateNestedManyWithoutParentInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
+  goals?: Prisma.GoalCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutCategoryInput
+  recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryUncheckedCreateWithoutTransactionSplitsInput = {
+  id?: string
+  userId: string
+  name: string
+  icon?: string | null
+  color?: string | null
+  type?: $Enums.CategoryType
+  isArchived?: boolean
+  isSystem?: boolean
+  sortOrder?: number
+  parentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
+  goals?: Prisma.GoalUncheckedCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutCategoryInput
+  recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryCreateOrConnectWithoutTransactionSplitsInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutTransactionSplitsInput, Prisma.CategoryUncheckedCreateWithoutTransactionSplitsInput>
+}
+
+export type CategoryUpsertWithoutTransactionSplitsInput = {
+  update: Prisma.XOR<Prisma.CategoryUpdateWithoutTransactionSplitsInput, Prisma.CategoryUncheckedUpdateWithoutTransactionSplitsInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutTransactionSplitsInput, Prisma.CategoryUncheckedCreateWithoutTransactionSplitsInput>
+  where?: Prisma.CategoryWhereInput
+}
+
+export type CategoryUpdateToOneWithWhereWithoutTransactionSplitsInput = {
+  where?: Prisma.CategoryWhereInput
+  data: Prisma.XOR<Prisma.CategoryUpdateWithoutTransactionSplitsInput, Prisma.CategoryUncheckedUpdateWithoutTransactionSplitsInput>
+}
+
+export type CategoryUpdateWithoutTransactionSplitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
+  parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
+  goals?: Prisma.GoalUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutCategoryNestedInput
+  recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryUncheckedUpdateWithoutTransactionSplitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
+  goals?: Prisma.GoalUncheckedUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1210,14 +1443,16 @@ export type CategoryCreateWithoutBudgetsInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutCategoryInput
 }
 
@@ -1230,13 +1465,15 @@ export type CategoryUncheckedCreateWithoutBudgetsInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedCreateNestedManyWithoutCategoryInput
   goals?: Prisma.GoalUncheckedCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -1264,14 +1501,16 @@ export type CategoryUpdateWithoutBudgetsInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1284,13 +1523,15 @@ export type CategoryUncheckedUpdateWithoutBudgetsInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1302,14 +1543,16 @@ export type CategoryCreateWithoutGoalsInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutCategoryInput
 }
 
@@ -1322,13 +1565,15 @@ export type CategoryUncheckedCreateWithoutGoalsInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedCreateNestedManyWithoutCategoryInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
-  rules?: Prisma.CategoryRuleUncheckedCreateNestedManyWithoutCategoryInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutCategoryInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -1356,14 +1601,16 @@ export type CategoryUpdateWithoutGoalsInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1376,13 +1623,15 @@ export type CategoryUncheckedUpdateWithoutGoalsInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1394,6 +1643,7 @@ export type CategoryCreateManyUserInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1407,14 +1657,16 @@ export type CategoryUpdateWithoutUserInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1426,14 +1678,16 @@ export type CategoryUncheckedUpdateWithoutUserInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1445,6 +1699,7 @@ export type CategoryUncheckedUpdateManyWithoutUserInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1459,6 +1714,7 @@ export type CategoryCreateManyParentInput = {
   type?: $Enums.CategoryType
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1471,14 +1727,16 @@ export type CategoryUpdateWithoutParentInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1491,13 +1749,15 @@ export type CategoryUncheckedUpdateWithoutParentInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  transactionSplits?: Prisma.TransactionSplitUncheckedUpdateManyWithoutCategoryNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   goals?: Prisma.GoalUncheckedUpdateManyWithoutCategoryNestedInput
-  rules?: Prisma.CategoryRuleUncheckedUpdateManyWithoutCategoryNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutCategoryNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -1510,6 +1770,7 @@ export type CategoryUncheckedUpdateManyWithoutParentInput = {
   type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1522,18 +1783,20 @@ export type CategoryUncheckedUpdateManyWithoutParentInput = {
 export type CategoryCountOutputType = {
   children: number
   transactions: number
+  transactionSplits: number
   budgets: number
   goals: number
-  rules: number
+  ruleActions: number
   recurringTransactions: number
 }
 
 export type CategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   children?: boolean | CategoryCountOutputTypeCountChildrenArgs
   transactions?: boolean | CategoryCountOutputTypeCountTransactionsArgs
+  transactionSplits?: boolean | CategoryCountOutputTypeCountTransactionSplitsArgs
   budgets?: boolean | CategoryCountOutputTypeCountBudgetsArgs
   goals?: boolean | CategoryCountOutputTypeCountGoalsArgs
-  rules?: boolean | CategoryCountOutputTypeCountRulesArgs
+  ruleActions?: boolean | CategoryCountOutputTypeCountRuleActionsArgs
   recurringTransactions?: boolean | CategoryCountOutputTypeCountRecurringTransactionsArgs
 }
 
@@ -1564,6 +1827,13 @@ export type CategoryCountOutputTypeCountTransactionsArgs<ExtArgs extends runtime
 /**
  * CategoryCountOutputType without action
  */
+export type CategoryCountOutputTypeCountTransactionSplitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransactionSplitWhereInput
+}
+
+/**
+ * CategoryCountOutputType without action
+ */
 export type CategoryCountOutputTypeCountBudgetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BudgetWhereInput
 }
@@ -1578,8 +1848,8 @@ export type CategoryCountOutputTypeCountGoalsArgs<ExtArgs extends runtime.Types.
 /**
  * CategoryCountOutputType without action
  */
-export type CategoryCountOutputTypeCountRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CategoryRuleWhereInput
+export type CategoryCountOutputTypeCountRuleActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RuleActionWhereInput
 }
 
 /**
@@ -1599,6 +1869,7 @@ export type CategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   type?: boolean
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: boolean
   parentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1606,9 +1877,10 @@ export type CategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   parent?: boolean | Prisma.Category$parentArgs<ExtArgs>
   children?: boolean | Prisma.Category$childrenArgs<ExtArgs>
   transactions?: boolean | Prisma.Category$transactionsArgs<ExtArgs>
+  transactionSplits?: boolean | Prisma.Category$transactionSplitsArgs<ExtArgs>
   budgets?: boolean | Prisma.Category$budgetsArgs<ExtArgs>
   goals?: boolean | Prisma.Category$goalsArgs<ExtArgs>
-  rules?: boolean | Prisma.Category$rulesArgs<ExtArgs>
+  ruleActions?: boolean | Prisma.Category$ruleActionsArgs<ExtArgs>
   recurringTransactions?: boolean | Prisma.Category$recurringTransactionsArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["category"]>
@@ -1622,6 +1894,7 @@ export type CategorySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   type?: boolean
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: boolean
   parentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1638,6 +1911,7 @@ export type CategorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   type?: boolean
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: boolean
   parentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1654,20 +1928,22 @@ export type CategorySelectScalar = {
   type?: boolean
   isArchived?: boolean
   isSystem?: boolean
+  sortOrder?: boolean
   parentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "icon" | "color" | "type" | "isArchived" | "isSystem" | "parentId" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
+export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "icon" | "color" | "type" | "isArchived" | "isSystem" | "sortOrder" | "parentId" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
 export type CategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   parent?: boolean | Prisma.Category$parentArgs<ExtArgs>
   children?: boolean | Prisma.Category$childrenArgs<ExtArgs>
   transactions?: boolean | Prisma.Category$transactionsArgs<ExtArgs>
+  transactionSplits?: boolean | Prisma.Category$transactionSplitsArgs<ExtArgs>
   budgets?: boolean | Prisma.Category$budgetsArgs<ExtArgs>
   goals?: boolean | Prisma.Category$goalsArgs<ExtArgs>
-  rules?: boolean | Prisma.Category$rulesArgs<ExtArgs>
+  ruleActions?: boolean | Prisma.Category$ruleActionsArgs<ExtArgs>
   recurringTransactions?: boolean | Prisma.Category$recurringTransactionsArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1687,9 +1963,10 @@ export type $CategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     parent: Prisma.$CategoryPayload<ExtArgs> | null
     children: Prisma.$CategoryPayload<ExtArgs>[]
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
+    transactionSplits: Prisma.$TransactionSplitPayload<ExtArgs>[]
     budgets: Prisma.$BudgetPayload<ExtArgs>[]
     goals: Prisma.$GoalPayload<ExtArgs>[]
-    rules: Prisma.$CategoryRulePayload<ExtArgs>[]
+    ruleActions: Prisma.$RuleActionPayload<ExtArgs>[]
     recurringTransactions: Prisma.$RecurringTransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1701,6 +1978,7 @@ export type $CategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     type: $Enums.CategoryType
     isArchived: boolean
     isSystem: boolean
+    sortOrder: number
     parentId: string | null
     createdAt: Date
     updatedAt: Date
@@ -2102,9 +2380,10 @@ export interface Prisma__CategoryClient<T, Null = never, ExtArgs extends runtime
   parent<T extends Prisma.Category$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$parentArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   children<T extends Prisma.Category$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transactions<T extends Prisma.Category$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  transactionSplits<T extends Prisma.Category$transactionSplitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$transactionSplitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionSplitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   budgets<T extends Prisma.Category$budgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$budgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   goals<T extends Prisma.Category$goalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$goalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  rules<T extends Prisma.Category$rulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$rulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ruleActions<T extends Prisma.Category$ruleActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$ruleActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RuleActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recurringTransactions<T extends Prisma.Category$recurringTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$recurringTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecurringTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2143,6 +2422,7 @@ export interface CategoryFieldRefs {
   readonly type: Prisma.FieldRef<"Category", 'CategoryType'>
   readonly isArchived: Prisma.FieldRef<"Category", 'Boolean'>
   readonly isSystem: Prisma.FieldRef<"Category", 'Boolean'>
+  readonly sortOrder: Prisma.FieldRef<"Category", 'Int'>
   readonly parentId: Prisma.FieldRef<"Category", 'String'>
   readonly createdAt: Prisma.FieldRef<"Category", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Category", 'DateTime'>
@@ -2614,6 +2894,30 @@ export type Category$transactionsArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * Category.transactionSplits
+ */
+export type Category$transactionSplitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TransactionSplit
+   */
+  select?: Prisma.TransactionSplitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TransactionSplit
+   */
+  omit?: Prisma.TransactionSplitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransactionSplitInclude<ExtArgs> | null
+  where?: Prisma.TransactionSplitWhereInput
+  orderBy?: Prisma.TransactionSplitOrderByWithRelationInput | Prisma.TransactionSplitOrderByWithRelationInput[]
+  cursor?: Prisma.TransactionSplitWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransactionSplitScalarFieldEnum | Prisma.TransactionSplitScalarFieldEnum[]
+}
+
+/**
  * Category.budgets
  */
 export type Category$budgetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2662,27 +2966,27 @@ export type Category$goalsArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Category.rules
+ * Category.ruleActions
  */
-export type Category$rulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Category$ruleActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the CategoryRule
+   * Select specific fields to fetch from the RuleAction
    */
-  select?: Prisma.CategoryRuleSelect<ExtArgs> | null
+  select?: Prisma.RuleActionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the CategoryRule
+   * Omit specific fields from the RuleAction
    */
-  omit?: Prisma.CategoryRuleOmit<ExtArgs> | null
+  omit?: Prisma.RuleActionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.CategoryRuleInclude<ExtArgs> | null
-  where?: Prisma.CategoryRuleWhereInput
-  orderBy?: Prisma.CategoryRuleOrderByWithRelationInput | Prisma.CategoryRuleOrderByWithRelationInput[]
-  cursor?: Prisma.CategoryRuleWhereUniqueInput
+  include?: Prisma.RuleActionInclude<ExtArgs> | null
+  where?: Prisma.RuleActionWhereInput
+  orderBy?: Prisma.RuleActionOrderByWithRelationInput | Prisma.RuleActionOrderByWithRelationInput[]
+  cursor?: Prisma.RuleActionWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.CategoryRuleScalarFieldEnum | Prisma.CategoryRuleScalarFieldEnum[]
+  distinct?: Prisma.RuleActionScalarFieldEnum | Prisma.RuleActionScalarFieldEnum[]
 }
 
 /**

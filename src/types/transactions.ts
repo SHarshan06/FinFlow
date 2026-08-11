@@ -1,22 +1,27 @@
 // src/types/transactions.ts
-import type { SerializedWallet, WalletWithRelations } from "./wallets"
+import type { AccountWithRelations } from "./accounts"
 import type {
   Transaction,
   TransactionType,
+  TransactionStatus,
   RecurringTransaction,
+  Tag,
+  TransactionSplit,
 } from "../../generated/prisma/client"
 import type { CategoryWithParent } from "./categories"
 import type { serializeTransaction } from "@/src/lib/serializers"
 
-export type { Transaction, TransactionType }
+export type { Transaction, TransactionType, TransactionStatus }
 
 export type SerializedTransaction = ReturnType<typeof serializeTransaction>
 
 export type TransactionWithRelations = Transaction & {
-  wallet?:        WalletWithRelations | null
-  toWallet?:      WalletWithRelations | null
-  category?:      CategoryWithParent | null
-  recurring?:     RecurringTransaction | null
+  account?:        AccountWithRelations | null
+  toAccount?:      AccountWithRelations | null
+  category?:       CategoryWithParent | null
+  recurring?:      RecurringTransaction | null
+  tags?:           Tag[]
+  splits?:         TransactionSplit[]
   originalAmount?: number | null
   finalAmount?:    number | null
 }
@@ -36,23 +41,28 @@ export type MoneyFlowPoint = {
 
 // Form types ────────────────────────────────────────────────────────────────
 export type TransactionFormData = {
-  type:           TransactionType | ""
-  name:           string
-  amount:         string
-  walletId:       string
-  categoryId:     string
-  date:           string
-  note:           string
+  type:        TransactionType | ""
+  name:        string
+  amount:      string
+  accountId:   string
+  categoryId:  string
+  date:        string
+  note:        string
+  status:      TransactionStatus
   // Transfer only
-  toWalletId:     string
-  transferFee:    string
-  amountReceived: string
+  toAccountId: string
+  transferFee: string
+  // Tags & splits
+  tagIds?:     string[]
+  splits?:     { categoryId?: string; amount: string; note?: string }[]
 }
 
 export type TransactionFilters = {
   type?:       TransactionType
-  walletId?:   string
+  status?:     TransactionStatus
+  accountId?:  string
   categoryId?: string
+  tagId?:      string
   dateFrom?:   string
   dateTo?:     string
   search?:     string

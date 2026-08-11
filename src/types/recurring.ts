@@ -4,7 +4,7 @@ import type {
   RecurringTransaction,
   Goal,
 } from "../../generated/prisma/client"
-import type { SerializedWallet } from "./wallets"
+import type { SerializedAccount } from "./accounts"
 import type { CategoryWithParent } from "./categories"
 import type { serializeRecurring } from "@/src/lib/serializers"
 
@@ -13,18 +13,19 @@ export type { RecurringFrequency, RecurringTransaction }
 export type SerializedRecurring = ReturnType<typeof serializeRecurring>
 
 export type RecurringWithRelations = RecurringTransaction & {
-  wallet?:   SerializedWallet | null
+  account?:  SerializedAccount | null
   category?: CategoryWithParent | null
   goal?:     Goal | null
 }
 
 // ─── Action shape ─────────────────────────────────────────────────────────────
-export type RecurringActionData = {
+export type RecurringFormData = {
   type:           "INCOME" | "EXPENSE" | ""
   name:           string
   amount:         string
-  walletId:       string
+  accountId:      string
   categoryId:     string
+  goalId:         string
   frequency:      RecurringFrequency | ""
   customDays:     string
   startDate:      string
@@ -33,12 +34,13 @@ export type RecurringActionData = {
   note:           string
 }
 
-export const INITIAL_RECURRING_ACTION_DATA: RecurringActionData = {
+export const INITIAL_RECURRING_FORM_DATA: RecurringFormData = {
   type:           "",
   name:           "",
   amount:         "",
-  walletId:       "",
+  accountId:      "",
   categoryId:     "",
+  goalId:         "",
   frequency:      "",
   customDays:     "",
   startDate:      new Date().toISOString().split("T")[0],

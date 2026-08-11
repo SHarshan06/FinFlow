@@ -18,25 +18,27 @@ export const Theme = {
 export type Theme = (typeof Theme)[keyof typeof Theme]
 
 
-export const WalletType = {
+export const AccountType = {
   BANK: 'BANK',
   CREDIT_CARD: 'CREDIT_CARD',
   DEBIT_CARD: 'DEBIT_CARD',
   CASH: 'CASH',
   E_WALLET: 'E_WALLET',
+  SAVINGS: 'SAVINGS',
+  LOAN: 'LOAN',
   INVESTMENT: 'INVESTMENT',
-  SAVINGS: 'SAVINGS'
+  OTHER: 'OTHER'
 } as const
 
-export type WalletType = (typeof WalletType)[keyof typeof WalletType]
+export type AccountType = (typeof AccountType)[keyof typeof AccountType]
 
 
-export const WalletDetailType = {
+export const AccountDetailType = {
   CARD: 'CARD',
   BANK: 'BANK'
 } as const
 
-export type WalletDetailType = (typeof WalletDetailType)[keyof typeof WalletDetailType]
+export type AccountDetailType = (typeof AccountDetailType)[keyof typeof AccountDetailType]
 
 
 export const CardNetwork = {
@@ -70,18 +72,6 @@ export const BankAccountType = {
 export type BankAccountType = (typeof BankAccountType)[keyof typeof BankAccountType]
 
 
-export const AssetType = {
-  PROPERTY: 'PROPERTY',
-  VEHICLE: 'VEHICLE',
-  INVESTMENT: 'INVESTMENT',
-  EQUIPMENT: 'EQUIPMENT',
-  COLLECTIBLE: 'COLLECTIBLE',
-  OTHER: 'OTHER'
-} as const
-
-export type AssetType = (typeof AssetType)[keyof typeof AssetType]
-
-
 export const CategoryType = {
   INCOME: 'INCOME',
   EXPENSE: 'EXPENSE',
@@ -89,14 +79,6 @@ export const CategoryType = {
 } as const
 
 export type CategoryType = (typeof CategoryType)[keyof typeof CategoryType]
-
-
-export const RuleMatchType = {
-  EXACT: 'EXACT',
-  CONTAINS: 'CONTAINS'
-} as const
-
-export type RuleMatchType = (typeof RuleMatchType)[keyof typeof RuleMatchType]
 
 
 export const RecurringFrequency = {
@@ -121,6 +103,16 @@ export const TransactionType = {
 export type TransactionType = (typeof TransactionType)[keyof typeof TransactionType]
 
 
+export const TransactionStatus = {
+  PENDING: 'PENDING',
+  REVIEWED: 'REVIEWED',
+  FLAGGED: 'FLAGGED',
+  HIDDEN: 'HIDDEN'
+} as const
+
+export type TransactionStatus = (typeof TransactionStatus)[keyof typeof TransactionStatus]
+
+
 export const GoalStatus = {
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED',
@@ -138,3 +130,36 @@ export const AuditAction = {
 } as const
 
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
+
+
+export const RuleConditionField = {
+  MERCHANT_NAME: 'MERCHANT_NAME',
+  AMOUNT: 'AMOUNT',
+  CATEGORY_ID: 'CATEGORY_ID',
+  ACCOUNT_ID: 'ACCOUNT_ID'
+} as const
+
+export type RuleConditionField = (typeof RuleConditionField)[keyof typeof RuleConditionField]
+
+
+export const RuleConditionOperator = {
+  CONTAINS: 'CONTAINS',
+  EQUALS: 'EQUALS',
+  GREATER_THAN: 'GREATER_THAN',
+  LESS_THAN: 'LESS_THAN'
+} as const
+
+export type RuleConditionOperator = (typeof RuleConditionOperator)[keyof typeof RuleConditionOperator]
+
+
+export const RuleActionType = {
+  SET_CATEGORY: 'SET_CATEGORY',
+  ADD_TAG: 'ADD_TAG',
+  SET_MERCHANT_NAME: 'SET_MERCHANT_NAME',
+  SET_STATUS: 'SET_STATUS',
+  LINK_GOAL: 'LINK_GOAL',
+  HIDE: 'HIDE',
+  SET_NOTE: 'SET_NOTE'
+} as const
+
+export type RuleActionType = (typeof RuleActionType)[keyof typeof RuleActionType]

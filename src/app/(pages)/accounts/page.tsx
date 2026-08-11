@@ -1,8 +1,17 @@
-import { getWallets } from "@/src/actions/wallets"
-import { WalletsClient } from "@/src/components/accounts/WalletsClient"
+import { getAccounts } from "@/src/actions/accounts"
+import { getNetWorthSnapshots } from "@/src/actions/analytics"
+import { AccountsClient } from "@/src/components/accounts/AccountsClient"
 
-export default async function WalletsPage() {
-  const wallets = await getWallets()
+export default async function AccountsPage() {
+  const [accounts, netWorthData] = await Promise.all([
+    getAccounts(),
+    getNetWorthSnapshots("6m"),
+  ])
 
-  return <WalletsClient initialWallets={wallets} />
+  return (
+    <AccountsClient
+      initialAccounts={accounts}
+      initialNetWorthData={netWorthData}
+    />
+  )
 }

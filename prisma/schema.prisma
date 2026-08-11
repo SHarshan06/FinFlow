@@ -15,17 +15,19 @@ enum Theme {
   SYSTEM
 }
 
-enum WalletType {
+enum AccountType {
   BANK
   CREDIT_CARD
   DEBIT_CARD
   CASH
   E_WALLET
-  INVESTMENT
   SAVINGS
+  LOAN
+  INVESTMENT
+  OTHER
 }
 
-enum WalletDetailType {
+enum AccountDetailType {
   CARD
   BANK
 }
@@ -52,24 +54,10 @@ enum BankAccountType {
   CURRENT
 }
 
-enum AssetType {
-  PROPERTY
-  VEHICLE
-  INVESTMENT
-  EQUIPMENT
-  COLLECTIBLE
-  OTHER
-}
-
 enum CategoryType {
   INCOME
   EXPENSE
   BOTH
-}
-
-enum RuleMatchType {
-  EXACT
-  CONTAINS
 }
 
 enum RecurringFrequency {
@@ -88,6 +76,13 @@ enum TransactionType {
   TRANSFER
 }
 
+enum TransactionStatus {
+  PENDING
+  REVIEWED
+  FLAGGED
+  HIDDEN
+}
+
 enum GoalStatus {
   IN_PROGRESS
   COMPLETED
@@ -101,7 +96,31 @@ enum AuditAction {
   DELETE
 }
 
-// ─── MODELS ──────────────────────────────────────────────────────────────────
+enum RuleConditionField {
+  MERCHANT_NAME
+  AMOUNT
+  CATEGORY_ID
+  ACCOUNT_ID
+}
+
+enum RuleConditionOperator {
+  CONTAINS
+  EQUALS
+  GREATER_THAN
+  LESS_THAN
+}
+
+enum RuleActionType {
+  SET_CATEGORY
+  ADD_TAG
+  SET_MERCHANT_NAME
+  SET_STATUS
+  LINK_GOAL
+  HIDE
+  SET_NOTE
+}
+
+// ─── USER ────────────────────────────────────────────────────────────────────
 
 model User {
   id        String   @id @default(cuid())
@@ -110,97 +129,93 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  currency        String  @default("SGD")
-  dateFormat      String  @default("MM/DD/YYYY")
-  theme           Theme   @default(SYSTEM)
-  defaultWalletId String?
-  defaultWallet   Wallet? @relation("DefaultWallet", fields: [defaultWalletId], references: [id], onDelete: SetNull)
+  dateFormat       String   @default("MM/DD/YYYY")
+  theme            Theme    @default(SYSTEM)
+  defaultAccountId String?
+  defaultAccount   Account? @relation("DefaultAccount", fields: [defaultAccountId], references: [id], onDelete: SetNull)
 
-  wallets               Wallet[]               @relation("UserWallets")
+  accounts              Account[]              @relation("UserAccounts")
   transactions          Transaction[]
   budgets               Budget[]
   goals                 Goal[]
   categories            Category[]
-  categoryRules         CategoryRule[]
+  tags                  Tag[]
+  rules                 Rule[]
   recurringTransactions RecurringTransaction[]
-  assets                Asset[]
   auditLogs             AuditLog[]
+  netWorthSnapshots     NetWorthSnapshot[]
 }
 
-model Wallet {
+// ─── ACCOUNT ─────────────────────────────────────────────────────────────────
+
+model Account {
   id     String @id @default(cuid())
   userId String
-  user   User   @relation("UserWallets", fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation("UserAccounts", fields: [userId], references: [id], onDelete: Cascade)
 
   name        String
-  type        WalletType
-  // WARNING: balance is app-managed. Always update atomically alongside
-  // transaction inserts/deletes. Never trust this field without reconciling
-  // against SUM(transactions) in critical paths.
-  balance     Decimal    @default(0) @db.Decimal(12, 2)
-  currency    String
+  type        AccountType
+  balance     Decimal     @default(0) @db.Decimal(12, 2)
   color       String?
   icon        String?
-  isArchived  Boolean    @default(false)
-  isLiability Boolean    @default(false)
+  isArchived  Boolean     @default(false)
+  isLiability Boolean     @default(false)
   note        String?
-  sortOrder   Int
+  sortOrder   Int         @default(0)
 
-  detailType     WalletDetailType?
+  detailType     AccountDetailType?
   cardNetwork    CardNetwork?
   cardType       CardType?
   lastFourDigits String?
   expiryMonth    Int?
   expiryYear     Int?
   cardholderName String?
-  creditLimit    Decimal?         @db.Decimal(12, 2)
+  creditLimit    Decimal?          @db.Decimal(12, 2)
   statementDay   Int?
   paymentDueDay  Int?
-  bankName       String?
-  accountType    BankAccountType?
-  accountNumber  String?
+
+  bankName      String?
+  accountType   BankAccountType?
+  accountNumber String?
 
   deletedAt DateTime?
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 
-  transactions          Transaction[]          @relation("WalletTransactions")
-  transfersFrom         Transaction[]          @relation("TransferFromWallet")
-  transfersTo           Transaction[]          @relation("TransferToWallet")
+  transactions          Transaction[]          @relation("AccountTransactions")
+  transfersFrom         Transaction[]          @relation("TransferFromAccount")
+  transfersTo           Transaction[]          @relation("TransferToAccount")
   goals                 Goal[]
   recurringTransactions RecurringTransaction[]
-  defaultForUsers       User[]                 @relation("DefaultWallet")
+  defaultForUsers       User[]                 @relation("DefaultAccount")
 
   @@index([userId])
   @@index([userId, sortOrder])
   @@index([userId, deletedAt])
+  @@index([userId, type])
+  @@index([userId, isArchived]) // new — matches common "active accounts" filter
 }
 
-model Asset {
+// ─── NET WORTH SNAPSHOT ──────────────────────────────────────────────────────
+
+model NetWorthSnapshot {
   id     String @id @default(cuid())
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  name                    String
-  type                    AssetType
-  currency                String
-  estimatedValue          Decimal   @db.Decimal(14, 2)
-  purchaseValue           Decimal?  @db.Decimal(14, 2)
-  purchaseDate            DateTime?
-  depreciationRatePercent Decimal?  @db.Decimal(5, 2)
-  icon                    String?
-  color                   String?
-  note                    String?
-  isArchived              Boolean   @default(false)
+  date             DateTime @db.Date
+  netWorth         Decimal  @db.Decimal(14, 2)
+  totalAssets      Decimal  @db.Decimal(14, 2)
+  totalLiabilities Decimal  @db.Decimal(14, 2)
+  accountBreakdown Json
 
-  lastValuedAt DateTime?
-  deletedAt    DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  createdAt DateTime @default(now())
 
-  @@index([userId])
-  @@index([userId, deletedAt])
+  @@unique([userId, date])
+  @@index([userId, date])
 }
+
+// ─── CATEGORY ────────────────────────────────────────────────────────────────
 
 model Category {
   id     String @id @default(cuid())
@@ -213,53 +228,118 @@ model Category {
   type       CategoryType @default(EXPENSE)
   isArchived Boolean      @default(false)
   isSystem   Boolean      @default(false)
+  sortOrder  Int          @default(0)
 
   parentId String?
-  parent   Category?  @relation("SubCategories", fields: [parentId], references: [id])
+  parent   Category?  @relation("SubCategories", fields: [parentId], references: [id], onDelete: SetNull)
   children Category[] @relation("SubCategories")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   transactions          Transaction[]
+  transactionSplits     TransactionSplit[]
   budgets               Budget[]
   goals                 Goal[]
-  rules                 CategoryRule[]
+  ruleActions           RuleAction[]
   recurringTransactions RecurringTransaction[]
 
-  @@unique([userId, name])
+  @@unique([userId, parentId, name])
   @@index([userId])
   @@index([parentId])
+  @@index([userId, parentId, sortOrder])
+  @@index([userId, isArchived])
 }
 
-model CategoryRule {
-  id         String   @id @default(cuid())
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  categoryId String
-  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+// ─── TAG ─────────────────────────────────────────────────────────────────────
 
-  keyword    String
-  matchType  RuleMatchType @default(CONTAINS)
-  priority   Int           @default(0)
-  isSystem   Boolean       @default(false)
-  // Constrained to 0.00–1.00 via migration check constraint
-  confidence Decimal       @default(1.0) @db.Decimal(3, 2)
+model Tag {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name       String
+  color      String?
+  isArchived Boolean  @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([userId, keyword, matchType])
+  transactions TransactionTag[]
+  ruleActions  RuleAction[]
+
+  @@unique([userId, name])
   @@index([userId])
-  @@index([categoryId])
 }
+
+// ─── RULES ENGINE ────────────────────────────────────────────────────────────
+
+model Rule {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name        String
+  priority    Int     @default(0)
+  isActive    Boolean @default(true)
+  stopOnMatch Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  conditions RuleCondition[]
+  actions    RuleAction[]
+
+  @@index([userId])
+  @@index([userId, isActive, priority])
+}
+
+model RuleCondition {
+  id     String @id @default(cuid())
+  ruleId String
+  rule   Rule   @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  groupId String
+
+  field    RuleConditionField
+  operator RuleConditionOperator
+  value    String
+  isActive Boolean               @default(true)
+
+  @@index([ruleId])
+  @@index([ruleId, groupId])
+}
+
+model RuleAction {
+  id     String @id @default(cuid())
+  ruleId String
+  rule   Rule   @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  type     RuleActionType
+  value    String
+  isActive Boolean        @default(true)
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  tagId String?
+  tag   Tag?    @relation(fields: [tagId], references: [id], onDelete: SetNull)
+
+  goalId String?
+  goal   Goal?   @relation(fields: [goalId], references: [id], onDelete: SetNull)
+
+  @@index([ruleId])
+  @@index([tagId])
+  @@index([goalId])
+}
+
+// ─── RECURRING TRANSACTION ───────────────────────────────────────────────────
 
 model RecurringTransaction {
   id         String    @id @default(cuid())
   userId     String
   user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  walletId   String
-  wallet     Wallet    @relation(fields: [walletId], references: [id])
+  accountId  String
+  account    Account   @relation(fields: [accountId], references: [id])
   categoryId String?
   category   Category? @relation(fields: [categoryId], references: [id])
   goalId     String?
@@ -270,7 +350,6 @@ model RecurringTransaction {
   amount     Decimal            @db.Decimal(12, 2)
   note       String?
   frequency  RecurringFrequency
-  // customDays is required when frequency = CUSTOM, null otherwise
   customDays Int?
 
   startDate       DateTime
@@ -291,13 +370,15 @@ model RecurringTransaction {
   @@index([nextDueAt, isActive])
 }
 
+// ─── TRANSACTION ─────────────────────────────────────────────────────────────
+
 model Transaction {
   id     String @id @default(cuid())
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  walletId    String
-  wallet      Wallet                @relation("WalletTransactions", fields: [walletId], references: [id], onDelete: Cascade)
+  accountId   String
+  account     Account               @relation("AccountTransactions", fields: [accountId], references: [id], onDelete: Cascade)
   categoryId  String?
   category    Category?             @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   goalId      String?
@@ -307,42 +388,38 @@ model Transaction {
 
   type   TransactionType
   name   String?
-  amount Decimal         @db.Decimal(12, 2)
   note   String?
+  amount Decimal         @db.Decimal(12, 2)
   date   DateTime        @default(now())
 
-  // currency: the currency this transaction was made in (must be set explicitly by app)
-  // exchangeRate: converts amount to wallet's base currency; must not be 1.0 when currencies differ
-  // amountReceived: actual amount credited in destination currency (TRANSFER type only)
-  currency       String
-  exchangeRate   Decimal  @default(1.0) @db.Decimal(18, 8)
-  amountReceived Decimal? @db.Decimal(12, 2)
-
   suggestedCategoryId String?
-  isCategoryConfirmed Boolean @default(true)
+  isCategoryConfirmed Boolean           @default(true)
+  status              TransactionStatus @default(PENDING)
 
-  // Transfer pair: the EXPENSE side holds transferPairId pointing to the INCOME side.
-  // transferFromId/transferToId record which wallets were involved.
-  // Enforce pair integrity at the app layer — create both records in a transaction.
   transferPairId String?      @unique
   transferPair   Transaction? @relation("TransferPair", fields: [transferPairId], references: [id], onDelete: SetNull)
   transferPairOf Transaction? @relation("TransferPair")
   transferFromId String?
-  fromWallet     Wallet?  @relation("TransferFromWallet", fields: [transferFromId], references: [id])
+  fromAccount    Account?     @relation("TransferFromAccount", fields: [transferFromId], references: [id])
   transferToId   String?
-  toWallet       Wallet?  @relation("TransferToWallet", fields: [transferToId], references: [id])
-  transferFee    Decimal? @db.Decimal(12, 2)
+  toAccount      Account?     @relation("TransferToAccount", fields: [transferToId], references: [id])
+  transferFee    Decimal?     @db.Decimal(12, 2)
 
   deletedAt DateTime?
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 
+  tags   TransactionTag[]
+  splits TransactionSplit[]
+
   @@index([userId])
   @@index([userId, deletedAt])
   @@index([userId, date])
   @@index([userId, type])
+  @@index([userId, status])
   @@index([userId, categoryId])
-  @@index([walletId])
+  @@index([accountId])
+  @@index([accountId, date]) // new — powers per-account statement views
   @@index([categoryId])
   @@index([goalId])
   @@index([recurringId])
@@ -350,6 +427,41 @@ model Transaction {
   @@index([transferPairId])
   @@index([isCategoryConfirmed])
 }
+
+// ─── TRANSACTION TAG ─────────────────────────────────────────────────────────
+
+model TransactionTag {
+  transactionId String
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  tagId         String
+  tag           Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  assignedAt    DateTime    @default(now())
+
+  @@id([transactionId, tagId])
+  @@index([tagId])
+  @@index([transactionId])
+}
+
+// ─── TRANSACTION SPLIT ───────────────────────────────────────────────────────
+
+model TransactionSplit {
+  id            String      @id @default(cuid())
+  transactionId String
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  categoryId    String?
+  category      Category?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  amount Decimal @db.Decimal(12, 2)
+  note   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([transactionId])
+  @@index([categoryId])
+}
+
+// ─── BUDGET ──────────────────────────────────────────────────────────────────
 
 model Budget {
   id     String @id @default(cuid())
@@ -359,7 +471,6 @@ model Budget {
   categoryId  String
   category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   amount      Decimal  @db.Decimal(12, 2)
-  // Must always be the 1st of the month at 00:00 UTC — enforced via migration check constraint
   periodStart DateTime
 
   deletedAt DateTime?
@@ -371,6 +482,8 @@ model Budget {
   @@index([userId, periodStart])
   @@index([userId, deletedAt])
 }
+
+// ─── GOAL ────────────────────────────────────────────────────────────────────
 
 model Goal {
   id     String @id @default(cuid())
@@ -384,18 +497,14 @@ model Goal {
   description String?
   icon        String?
   color       String?
-  currency    String
 
   targetAmount Decimal    @db.Decimal(12, 2)
   deadline     DateTime?
   status       GoalStatus @default(IN_PROGRESS)
 
-  // isSinkingFund = true: allocates a slice of linkedWallet.balance mentally.
-  // allocatedAmount and linkedWalletId are only meaningful when isSinkingFund = true.
-  // Coupling enforced via migration check constraint.
   isSinkingFund       Boolean  @default(false)
-  linkedWalletId      String?
-  linkedWallet        Wallet?  @relation(fields: [linkedWalletId], references: [id], onDelete: SetNull)
+  linkedAccountId     String?
+  linkedAccount       Account? @relation(fields: [linkedAccountId], references: [id], onDelete: SetNull)
   allocatedAmount     Decimal  @default(0) @db.Decimal(12, 2)
   monthlyContribution Decimal? @db.Decimal(12, 2)
 
@@ -405,13 +514,16 @@ model Goal {
 
   contributions         Transaction[]
   recurringTransactions RecurringTransaction[]
+  ruleActions           RuleAction[]
 
   @@index([userId])
   @@index([userId, status])
   @@index([userId, isSinkingFund])
-  @@index([linkedWalletId])
+  @@index([linkedAccountId])
   @@index([userId, deletedAt])
 }
+
+// ─── AUDIT LOG ───────────────────────────────────────────────────────────────
 
 model AuditLog {
   id     String @id @default(cuid())

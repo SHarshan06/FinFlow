@@ -1,34 +1,42 @@
 // src/lib/serializers.ts
 import type {
-  Wallet,
+  Account,
   Transaction as PrismaTransaction,
   Category,
   RecurringTransaction,
   Goal,
+  Tag,
+  TransactionTag,
+  TransactionSplit,
 } from "../../generated/prisma/client"
 import type { CategoryWithParent } from "@/src/types/categories"
 
 export type { CategoryWithParent }
 
 // ─────────────────────────────────────────────
-// WALLET
+// ACCOUNT
 // ─────────────────────────────────────────────
-export function serializeWallet(wallet: Wallet) {
+
+export function serializeAccount(account: Account) {
   return {
-    ...wallet,
-    balance:     wallet.balance.toNumber(),
-    creditLimit: wallet.creditLimit?.toNumber() ?? null,
+    ...account,
+    balance:     account.balance.toNumber(),
+    creditLimit: account.creditLimit?.toNumber() ?? null,
   }
 }
 
 // ─────────────────────────────────────────────
 // TRANSACTION
 // ─────────────────────────────────────────────
+
 type TransactionWithRelations = PrismaTransaction & {
-  category?:  CategoryWithParent | null
-  wallet?:    Wallet | null
-  toWallet?:  Wallet | null
-  recurring?: RecurringTransaction | null
+  category?:    CategoryWithParent | null
+  account?:     Account | null
+  toAccount?:   Account | null
+  fromAccount?: Account | null
+  recurring?:   RecurringTransaction | null
+  tags?:        (TransactionTag & { tag: Tag })[]
+  splits?:      (TransactionSplit & { category?: Category | null })[]
   originalAmount?: number
   finalAmount?:    number
 }
@@ -40,17 +48,26 @@ function serializeRecurringBare(r: RecurringTransaction) {
   }
 }
 
+function serializeSplit(split: TransactionSplit & { category?: Category | null }) {
+  return {
+    ...split,
+    amount:   split.amount.toNumber(),
+    category: split.category ?? null,
+  }
+}
+
 export function serializeTransaction(tx: TransactionWithRelations) {
   return {
     ...tx,
     amount:         tx.amount.toNumber(),
-    exchangeRate:   tx.exchangeRate.toNumber(),
     transferFee:    tx.transferFee?.toNumber()    ?? null,
-    amountReceived: tx.amountReceived?.toNumber() ?? null,
-    wallet:         tx.wallet    ? serializeWallet(tx.wallet)           : null,
-    toWallet:       tx.toWallet  ? serializeWallet(tx.toWallet)         : null,
+    account:        tx.account     ? serializeAccount(tx.account)     : null,
+    toAccount:      tx.toAccount   ? serializeAccount(tx.toAccount)   : null,
+    fromAccount:    tx.fromAccount ? serializeAccount(tx.fromAccount) : null,
     category:       tx.category  ?? null,
     recurring:      tx.recurring ? serializeRecurringBare(tx.recurring) : null,
+    tags:           tx.tags?.map(t => t.tag) ?? [],
+    splits:         tx.splits?.map(serializeSplit) ?? [],
     originalAmount: tx.originalAmount ?? null,
     finalAmount:    tx.finalAmount    ?? null,
   }
@@ -59,18 +76,27 @@ export function serializeTransaction(tx: TransactionWithRelations) {
 // ─────────────────────────────────────────────
 // RECURRING TRANSACTION
 // ─────────────────────────────────────────────
+
 type RecurringWithRelations = RecurringTransaction & {
-  wallet?:   Wallet | null
+  account?:  Account | null
   category?: CategoryWithParent | null
   goal?:     Goal | null
+  transactions?: Array<{ id: string; date: Date; name: string | null; amount: any }>
 }
 
 export function serializeRecurring(r: RecurringWithRelations) {
   return {
     ...r,
     amount:   r.amount.toNumber(),
-    wallet:   r.wallet   ? serializeWallet(r.wallet) : null,
+    account:  r.account  ? serializeAccount(r.account) : null,
     category: r.category ?? null,
     goal:     r.goal     ?? null,
+    lastRunAt:    r.lastRunAt ? r.lastRunAt.toISOString() : null,
+    transactions: (r.transactions ?? []).map(tx => ({
+      id:     tx.id,
+      date:   tx.date.toISOString(),
+      name:   tx.name,
+      amount: Number(tx.amount),
+    })),
   }
 }

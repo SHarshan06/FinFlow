@@ -1,26 +1,12 @@
-"use client"
+// src/app/(pages)/layout.tsx
+import { syncUser } from "@/src/actions/users"
+import DashboardShell from "@/src/components/layout/DashboardShell"
 
-import { AppSidebar } from "@/src/components/layout/AppSidebar"
-import { SidebarInset, SidebarProvider } from "@/src/components/ui/sidebar"
-import { TooltipProvider } from "@/src/components/ui/tooltip"
-import { Toaster } from "@/src/components/ui/sonner"
-
-export default function DashboardLayout({
+export default async function ProtectedLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <TooltipProvider>
-      <SidebarProvider>
-        <AppSidebar />
-        <SidebarInset>
-          <div className="flex flex-1 flex-col px-4 py-2">
-            {children}
-          </div>
-        </SidebarInset>
-      </SidebarProvider>
-      <Toaster />
-    </TooltipProvider>
-  )
+  await syncUser()
+  return <DashboardShell>{children}</DashboardShell>
 }

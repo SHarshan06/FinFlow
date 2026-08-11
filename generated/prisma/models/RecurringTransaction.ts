@@ -43,7 +43,7 @@ export type RecurringTransactionSumAggregateOutputType = {
 export type RecurringTransactionMinAggregateOutputType = {
   id: string | null
   userId: string | null
-  walletId: string | null
+  accountId: string | null
   categoryId: string | null
   goalId: string | null
   type: $Enums.TransactionType | null
@@ -66,7 +66,7 @@ export type RecurringTransactionMinAggregateOutputType = {
 export type RecurringTransactionMaxAggregateOutputType = {
   id: string | null
   userId: string | null
-  walletId: string | null
+  accountId: string | null
   categoryId: string | null
   goalId: string | null
   type: $Enums.TransactionType | null
@@ -89,7 +89,7 @@ export type RecurringTransactionMaxAggregateOutputType = {
 export type RecurringTransactionCountAggregateOutputType = {
   id: number
   userId: number
-  walletId: number
+  accountId: number
   categoryId: number
   goalId: number
   type: number
@@ -128,7 +128,7 @@ export type RecurringTransactionSumAggregateInputType = {
 export type RecurringTransactionMinAggregateInputType = {
   id?: true
   userId?: true
-  walletId?: true
+  accountId?: true
   categoryId?: true
   goalId?: true
   type?: true
@@ -151,7 +151,7 @@ export type RecurringTransactionMinAggregateInputType = {
 export type RecurringTransactionMaxAggregateInputType = {
   id?: true
   userId?: true
-  walletId?: true
+  accountId?: true
   categoryId?: true
   goalId?: true
   type?: true
@@ -174,7 +174,7 @@ export type RecurringTransactionMaxAggregateInputType = {
 export type RecurringTransactionCountAggregateInputType = {
   id?: true
   userId?: true
-  walletId?: true
+  accountId?: true
   categoryId?: true
   goalId?: true
   type?: true
@@ -284,7 +284,7 @@ export type RecurringTransactionGroupByArgs<ExtArgs extends runtime.Types.Extens
 export type RecurringTransactionGroupByOutputType = {
   id: string
   userId: string
-  walletId: string
+  accountId: string
   categoryId: string | null
   goalId: string | null
   type: $Enums.TransactionType
@@ -330,7 +330,7 @@ export type RecurringTransactionWhereInput = {
   NOT?: Prisma.RecurringTransactionWhereInput | Prisma.RecurringTransactionWhereInput[]
   id?: Prisma.StringFilter<"RecurringTransaction"> | string
   userId?: Prisma.StringFilter<"RecurringTransaction"> | string
-  walletId?: Prisma.StringFilter<"RecurringTransaction"> | string
+  accountId?: Prisma.StringFilter<"RecurringTransaction"> | string
   categoryId?: Prisma.StringNullableFilter<"RecurringTransaction"> | string | null
   goalId?: Prisma.StringNullableFilter<"RecurringTransaction"> | string | null
   type?: Prisma.EnumTransactionTypeFilter<"RecurringTransaction"> | $Enums.TransactionType
@@ -349,7 +349,7 @@ export type RecurringTransactionWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"RecurringTransaction"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RecurringTransaction"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  wallet?: Prisma.XOR<Prisma.WalletScalarRelationFilter, Prisma.WalletWhereInput>
+  account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   goal?: Prisma.XOR<Prisma.GoalNullableScalarRelationFilter, Prisma.GoalWhereInput> | null
   transactions?: Prisma.TransactionListRelationFilter
@@ -358,7 +358,7 @@ export type RecurringTransactionWhereInput = {
 export type RecurringTransactionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  walletId?: Prisma.SortOrder
+  accountId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   goalId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -377,7 +377,7 @@ export type RecurringTransactionOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
-  wallet?: Prisma.WalletOrderByWithRelationInput
+  account?: Prisma.AccountOrderByWithRelationInput
   category?: Prisma.CategoryOrderByWithRelationInput
   goal?: Prisma.GoalOrderByWithRelationInput
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
@@ -389,7 +389,7 @@ export type RecurringTransactionWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.RecurringTransactionWhereInput[]
   NOT?: Prisma.RecurringTransactionWhereInput | Prisma.RecurringTransactionWhereInput[]
   userId?: Prisma.StringFilter<"RecurringTransaction"> | string
-  walletId?: Prisma.StringFilter<"RecurringTransaction"> | string
+  accountId?: Prisma.StringFilter<"RecurringTransaction"> | string
   categoryId?: Prisma.StringNullableFilter<"RecurringTransaction"> | string | null
   goalId?: Prisma.StringNullableFilter<"RecurringTransaction"> | string | null
   type?: Prisma.EnumTransactionTypeFilter<"RecurringTransaction"> | $Enums.TransactionType
@@ -408,7 +408,7 @@ export type RecurringTransactionWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"RecurringTransaction"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RecurringTransaction"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  wallet?: Prisma.XOR<Prisma.WalletScalarRelationFilter, Prisma.WalletWhereInput>
+  account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   goal?: Prisma.XOR<Prisma.GoalNullableScalarRelationFilter, Prisma.GoalWhereInput> | null
   transactions?: Prisma.TransactionListRelationFilter
@@ -417,7 +417,7 @@ export type RecurringTransactionWhereUniqueInput = Prisma.AtLeast<{
 export type RecurringTransactionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  walletId?: Prisma.SortOrder
+  accountId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   goalId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -448,7 +448,7 @@ export type RecurringTransactionScalarWhereWithAggregatesInput = {
   NOT?: Prisma.RecurringTransactionScalarWhereWithAggregatesInput | Prisma.RecurringTransactionScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"RecurringTransaction"> | string
   userId?: Prisma.StringWithAggregatesFilter<"RecurringTransaction"> | string
-  walletId?: Prisma.StringWithAggregatesFilter<"RecurringTransaction"> | string
+  accountId?: Prisma.StringWithAggregatesFilter<"RecurringTransaction"> | string
   categoryId?: Prisma.StringNullableWithAggregatesFilter<"RecurringTransaction"> | string | null
   goalId?: Prisma.StringNullableWithAggregatesFilter<"RecurringTransaction"> | string | null
   type?: Prisma.EnumTransactionTypeWithAggregatesFilter<"RecurringTransaction"> | $Enums.TransactionType
@@ -486,7 +486,7 @@ export type RecurringTransactionCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutRecurringTransactionsInput
-  wallet: Prisma.WalletCreateNestedOneWithoutRecurringTransactionsInput
+  account: Prisma.AccountCreateNestedOneWithoutRecurringTransactionsInput
   category?: Prisma.CategoryCreateNestedOneWithoutRecurringTransactionsInput
   goal?: Prisma.GoalCreateNestedOneWithoutRecurringTransactionsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutRecurringInput
@@ -495,7 +495,7 @@ export type RecurringTransactionCreateInput = {
 export type RecurringTransactionUncheckedCreateInput = {
   id?: string
   userId: string
-  walletId: string
+  accountId: string
   categoryId?: string | null
   goalId?: string | null
   type: $Enums.TransactionType
@@ -534,7 +534,7 @@ export type RecurringTransactionUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutRecurringTransactionsNestedInput
-  wallet?: Prisma.WalletUpdateOneRequiredWithoutRecurringTransactionsNestedInput
+  account?: Prisma.AccountUpdateOneRequiredWithoutRecurringTransactionsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutRecurringTransactionsNestedInput
   goal?: Prisma.GoalUpdateOneWithoutRecurringTransactionsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutRecurringNestedInput
@@ -543,7 +543,7 @@ export type RecurringTransactionUpdateInput = {
 export type RecurringTransactionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   goalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
@@ -567,7 +567,7 @@ export type RecurringTransactionUncheckedUpdateInput = {
 export type RecurringTransactionCreateManyInput = {
   id?: string
   userId: string
-  walletId: string
+  accountId: string
   categoryId?: string | null
   goalId?: string | null
   type: $Enums.TransactionType
@@ -609,7 +609,7 @@ export type RecurringTransactionUpdateManyMutationInput = {
 export type RecurringTransactionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   goalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
@@ -642,7 +642,7 @@ export type RecurringTransactionOrderByRelationAggregateInput = {
 export type RecurringTransactionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  walletId?: Prisma.SortOrder
+  accountId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   goalId?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -672,7 +672,7 @@ export type RecurringTransactionAvgOrderByAggregateInput = {
 export type RecurringTransactionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  walletId?: Prisma.SortOrder
+  accountId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   goalId?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -695,7 +695,7 @@ export type RecurringTransactionMaxOrderByAggregateInput = {
 export type RecurringTransactionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  walletId?: Prisma.SortOrder
+  accountId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   goalId?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -769,45 +769,45 @@ export type RecurringTransactionUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.RecurringTransactionScalarWhereInput | Prisma.RecurringTransactionScalarWhereInput[]
 }
 
-export type RecurringTransactionCreateNestedManyWithoutWalletInput = {
-  create?: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutWalletInput, Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput> | Prisma.RecurringTransactionCreateWithoutWalletInput[] | Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput[]
-  connectOrCreate?: Prisma.RecurringTransactionCreateOrConnectWithoutWalletInput | Prisma.RecurringTransactionCreateOrConnectWithoutWalletInput[]
-  createMany?: Prisma.RecurringTransactionCreateManyWalletInputEnvelope
+export type RecurringTransactionCreateNestedManyWithoutAccountInput = {
+  create?: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutAccountInput, Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput> | Prisma.RecurringTransactionCreateWithoutAccountInput[] | Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput[]
+  connectOrCreate?: Prisma.RecurringTransactionCreateOrConnectWithoutAccountInput | Prisma.RecurringTransactionCreateOrConnectWithoutAccountInput[]
+  createMany?: Prisma.RecurringTransactionCreateManyAccountInputEnvelope
   connect?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
 }
 
-export type RecurringTransactionUncheckedCreateNestedManyWithoutWalletInput = {
-  create?: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutWalletInput, Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput> | Prisma.RecurringTransactionCreateWithoutWalletInput[] | Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput[]
-  connectOrCreate?: Prisma.RecurringTransactionCreateOrConnectWithoutWalletInput | Prisma.RecurringTransactionCreateOrConnectWithoutWalletInput[]
-  createMany?: Prisma.RecurringTransactionCreateManyWalletInputEnvelope
+export type RecurringTransactionUncheckedCreateNestedManyWithoutAccountInput = {
+  create?: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutAccountInput, Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput> | Prisma.RecurringTransactionCreateWithoutAccountInput[] | Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput[]
+  connectOrCreate?: Prisma.RecurringTransactionCreateOrConnectWithoutAccountInput | Prisma.RecurringTransactionCreateOrConnectWithoutAccountInput[]
+  createMany?: Prisma.RecurringTransactionCreateManyAccountInputEnvelope
   connect?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
 }
 
-export type RecurringTransactionUpdateManyWithoutWalletNestedInput = {
-  create?: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutWalletInput, Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput> | Prisma.RecurringTransactionCreateWithoutWalletInput[] | Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput[]
-  connectOrCreate?: Prisma.RecurringTransactionCreateOrConnectWithoutWalletInput | Prisma.RecurringTransactionCreateOrConnectWithoutWalletInput[]
-  upsert?: Prisma.RecurringTransactionUpsertWithWhereUniqueWithoutWalletInput | Prisma.RecurringTransactionUpsertWithWhereUniqueWithoutWalletInput[]
-  createMany?: Prisma.RecurringTransactionCreateManyWalletInputEnvelope
+export type RecurringTransactionUpdateManyWithoutAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutAccountInput, Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput> | Prisma.RecurringTransactionCreateWithoutAccountInput[] | Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput[]
+  connectOrCreate?: Prisma.RecurringTransactionCreateOrConnectWithoutAccountInput | Prisma.RecurringTransactionCreateOrConnectWithoutAccountInput[]
+  upsert?: Prisma.RecurringTransactionUpsertWithWhereUniqueWithoutAccountInput | Prisma.RecurringTransactionUpsertWithWhereUniqueWithoutAccountInput[]
+  createMany?: Prisma.RecurringTransactionCreateManyAccountInputEnvelope
   set?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
   disconnect?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
   delete?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
   connect?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
-  update?: Prisma.RecurringTransactionUpdateWithWhereUniqueWithoutWalletInput | Prisma.RecurringTransactionUpdateWithWhereUniqueWithoutWalletInput[]
-  updateMany?: Prisma.RecurringTransactionUpdateManyWithWhereWithoutWalletInput | Prisma.RecurringTransactionUpdateManyWithWhereWithoutWalletInput[]
+  update?: Prisma.RecurringTransactionUpdateWithWhereUniqueWithoutAccountInput | Prisma.RecurringTransactionUpdateWithWhereUniqueWithoutAccountInput[]
+  updateMany?: Prisma.RecurringTransactionUpdateManyWithWhereWithoutAccountInput | Prisma.RecurringTransactionUpdateManyWithWhereWithoutAccountInput[]
   deleteMany?: Prisma.RecurringTransactionScalarWhereInput | Prisma.RecurringTransactionScalarWhereInput[]
 }
 
-export type RecurringTransactionUncheckedUpdateManyWithoutWalletNestedInput = {
-  create?: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutWalletInput, Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput> | Prisma.RecurringTransactionCreateWithoutWalletInput[] | Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput[]
-  connectOrCreate?: Prisma.RecurringTransactionCreateOrConnectWithoutWalletInput | Prisma.RecurringTransactionCreateOrConnectWithoutWalletInput[]
-  upsert?: Prisma.RecurringTransactionUpsertWithWhereUniqueWithoutWalletInput | Prisma.RecurringTransactionUpsertWithWhereUniqueWithoutWalletInput[]
-  createMany?: Prisma.RecurringTransactionCreateManyWalletInputEnvelope
+export type RecurringTransactionUncheckedUpdateManyWithoutAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutAccountInput, Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput> | Prisma.RecurringTransactionCreateWithoutAccountInput[] | Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput[]
+  connectOrCreate?: Prisma.RecurringTransactionCreateOrConnectWithoutAccountInput | Prisma.RecurringTransactionCreateOrConnectWithoutAccountInput[]
+  upsert?: Prisma.RecurringTransactionUpsertWithWhereUniqueWithoutAccountInput | Prisma.RecurringTransactionUpsertWithWhereUniqueWithoutAccountInput[]
+  createMany?: Prisma.RecurringTransactionCreateManyAccountInputEnvelope
   set?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
   disconnect?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
   delete?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
   connect?: Prisma.RecurringTransactionWhereUniqueInput | Prisma.RecurringTransactionWhereUniqueInput[]
-  update?: Prisma.RecurringTransactionUpdateWithWhereUniqueWithoutWalletInput | Prisma.RecurringTransactionUpdateWithWhereUniqueWithoutWalletInput[]
-  updateMany?: Prisma.RecurringTransactionUpdateManyWithWhereWithoutWalletInput | Prisma.RecurringTransactionUpdateManyWithWhereWithoutWalletInput[]
+  update?: Prisma.RecurringTransactionUpdateWithWhereUniqueWithoutAccountInput | Prisma.RecurringTransactionUpdateWithWhereUniqueWithoutAccountInput[]
+  updateMany?: Prisma.RecurringTransactionUpdateManyWithWhereWithoutAccountInput | Prisma.RecurringTransactionUpdateManyWithWhereWithoutAccountInput[]
   deleteMany?: Prisma.RecurringTransactionScalarWhereInput | Prisma.RecurringTransactionScalarWhereInput[]
 }
 
@@ -936,7 +936,7 @@ export type RecurringTransactionCreateWithoutUserInput = {
   maxOccurrences?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  wallet: Prisma.WalletCreateNestedOneWithoutRecurringTransactionsInput
+  account: Prisma.AccountCreateNestedOneWithoutRecurringTransactionsInput
   category?: Prisma.CategoryCreateNestedOneWithoutRecurringTransactionsInput
   goal?: Prisma.GoalCreateNestedOneWithoutRecurringTransactionsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutRecurringInput
@@ -944,7 +944,7 @@ export type RecurringTransactionCreateWithoutUserInput = {
 
 export type RecurringTransactionUncheckedCreateWithoutUserInput = {
   id?: string
-  walletId: string
+  accountId: string
   categoryId?: string | null
   goalId?: string | null
   type: $Enums.TransactionType
@@ -997,7 +997,7 @@ export type RecurringTransactionScalarWhereInput = {
   NOT?: Prisma.RecurringTransactionScalarWhereInput | Prisma.RecurringTransactionScalarWhereInput[]
   id?: Prisma.StringFilter<"RecurringTransaction"> | string
   userId?: Prisma.StringFilter<"RecurringTransaction"> | string
-  walletId?: Prisma.StringFilter<"RecurringTransaction"> | string
+  accountId?: Prisma.StringFilter<"RecurringTransaction"> | string
   categoryId?: Prisma.StringNullableFilter<"RecurringTransaction"> | string | null
   goalId?: Prisma.StringNullableFilter<"RecurringTransaction"> | string | null
   type?: Prisma.EnumTransactionTypeFilter<"RecurringTransaction"> | $Enums.TransactionType
@@ -1017,7 +1017,7 @@ export type RecurringTransactionScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"RecurringTransaction"> | Date | string
 }
 
-export type RecurringTransactionCreateWithoutWalletInput = {
+export type RecurringTransactionCreateWithoutAccountInput = {
   id?: string
   type: $Enums.TransactionType
   name: string
@@ -1040,7 +1040,7 @@ export type RecurringTransactionCreateWithoutWalletInput = {
   transactions?: Prisma.TransactionCreateNestedManyWithoutRecurringInput
 }
 
-export type RecurringTransactionUncheckedCreateWithoutWalletInput = {
+export type RecurringTransactionUncheckedCreateWithoutAccountInput = {
   id?: string
   userId: string
   categoryId?: string | null
@@ -1063,30 +1063,30 @@ export type RecurringTransactionUncheckedCreateWithoutWalletInput = {
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutRecurringInput
 }
 
-export type RecurringTransactionCreateOrConnectWithoutWalletInput = {
+export type RecurringTransactionCreateOrConnectWithoutAccountInput = {
   where: Prisma.RecurringTransactionWhereUniqueInput
-  create: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutWalletInput, Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput>
+  create: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutAccountInput, Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput>
 }
 
-export type RecurringTransactionCreateManyWalletInputEnvelope = {
-  data: Prisma.RecurringTransactionCreateManyWalletInput | Prisma.RecurringTransactionCreateManyWalletInput[]
+export type RecurringTransactionCreateManyAccountInputEnvelope = {
+  data: Prisma.RecurringTransactionCreateManyAccountInput | Prisma.RecurringTransactionCreateManyAccountInput[]
   skipDuplicates?: boolean
 }
 
-export type RecurringTransactionUpsertWithWhereUniqueWithoutWalletInput = {
+export type RecurringTransactionUpsertWithWhereUniqueWithoutAccountInput = {
   where: Prisma.RecurringTransactionWhereUniqueInput
-  update: Prisma.XOR<Prisma.RecurringTransactionUpdateWithoutWalletInput, Prisma.RecurringTransactionUncheckedUpdateWithoutWalletInput>
-  create: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutWalletInput, Prisma.RecurringTransactionUncheckedCreateWithoutWalletInput>
+  update: Prisma.XOR<Prisma.RecurringTransactionUpdateWithoutAccountInput, Prisma.RecurringTransactionUncheckedUpdateWithoutAccountInput>
+  create: Prisma.XOR<Prisma.RecurringTransactionCreateWithoutAccountInput, Prisma.RecurringTransactionUncheckedCreateWithoutAccountInput>
 }
 
-export type RecurringTransactionUpdateWithWhereUniqueWithoutWalletInput = {
+export type RecurringTransactionUpdateWithWhereUniqueWithoutAccountInput = {
   where: Prisma.RecurringTransactionWhereUniqueInput
-  data: Prisma.XOR<Prisma.RecurringTransactionUpdateWithoutWalletInput, Prisma.RecurringTransactionUncheckedUpdateWithoutWalletInput>
+  data: Prisma.XOR<Prisma.RecurringTransactionUpdateWithoutAccountInput, Prisma.RecurringTransactionUncheckedUpdateWithoutAccountInput>
 }
 
-export type RecurringTransactionUpdateManyWithWhereWithoutWalletInput = {
+export type RecurringTransactionUpdateManyWithWhereWithoutAccountInput = {
   where: Prisma.RecurringTransactionScalarWhereInput
-  data: Prisma.XOR<Prisma.RecurringTransactionUpdateManyMutationInput, Prisma.RecurringTransactionUncheckedUpdateManyWithoutWalletInput>
+  data: Prisma.XOR<Prisma.RecurringTransactionUpdateManyMutationInput, Prisma.RecurringTransactionUncheckedUpdateManyWithoutAccountInput>
 }
 
 export type RecurringTransactionCreateWithoutCategoryInput = {
@@ -1107,7 +1107,7 @@ export type RecurringTransactionCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutRecurringTransactionsInput
-  wallet: Prisma.WalletCreateNestedOneWithoutRecurringTransactionsInput
+  account: Prisma.AccountCreateNestedOneWithoutRecurringTransactionsInput
   goal?: Prisma.GoalCreateNestedOneWithoutRecurringTransactionsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutRecurringInput
 }
@@ -1115,7 +1115,7 @@ export type RecurringTransactionCreateWithoutCategoryInput = {
 export type RecurringTransactionUncheckedCreateWithoutCategoryInput = {
   id?: string
   userId: string
-  walletId: string
+  accountId: string
   goalId?: string | null
   type: $Enums.TransactionType
   name: string
@@ -1179,7 +1179,7 @@ export type RecurringTransactionCreateWithoutTransactionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutRecurringTransactionsInput
-  wallet: Prisma.WalletCreateNestedOneWithoutRecurringTransactionsInput
+  account: Prisma.AccountCreateNestedOneWithoutRecurringTransactionsInput
   category?: Prisma.CategoryCreateNestedOneWithoutRecurringTransactionsInput
   goal?: Prisma.GoalCreateNestedOneWithoutRecurringTransactionsInput
 }
@@ -1187,7 +1187,7 @@ export type RecurringTransactionCreateWithoutTransactionsInput = {
 export type RecurringTransactionUncheckedCreateWithoutTransactionsInput = {
   id?: string
   userId: string
-  walletId: string
+  accountId: string
   categoryId?: string | null
   goalId?: string | null
   type: $Enums.TransactionType
@@ -1241,7 +1241,7 @@ export type RecurringTransactionUpdateWithoutTransactionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutRecurringTransactionsNestedInput
-  wallet?: Prisma.WalletUpdateOneRequiredWithoutRecurringTransactionsNestedInput
+  account?: Prisma.AccountUpdateOneRequiredWithoutRecurringTransactionsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutRecurringTransactionsNestedInput
   goal?: Prisma.GoalUpdateOneWithoutRecurringTransactionsNestedInput
 }
@@ -1249,7 +1249,7 @@ export type RecurringTransactionUpdateWithoutTransactionsInput = {
 export type RecurringTransactionUncheckedUpdateWithoutTransactionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   goalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
@@ -1287,7 +1287,7 @@ export type RecurringTransactionCreateWithoutGoalInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutRecurringTransactionsInput
-  wallet: Prisma.WalletCreateNestedOneWithoutRecurringTransactionsInput
+  account: Prisma.AccountCreateNestedOneWithoutRecurringTransactionsInput
   category?: Prisma.CategoryCreateNestedOneWithoutRecurringTransactionsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutRecurringInput
 }
@@ -1295,7 +1295,7 @@ export type RecurringTransactionCreateWithoutGoalInput = {
 export type RecurringTransactionUncheckedCreateWithoutGoalInput = {
   id?: string
   userId: string
-  walletId: string
+  accountId: string
   categoryId?: string | null
   type: $Enums.TransactionType
   name: string
@@ -1343,7 +1343,7 @@ export type RecurringTransactionUpdateManyWithWhereWithoutGoalInput = {
 
 export type RecurringTransactionCreateManyUserInput = {
   id?: string
-  walletId: string
+  accountId: string
   categoryId?: string | null
   goalId?: string | null
   type: $Enums.TransactionType
@@ -1380,7 +1380,7 @@ export type RecurringTransactionUpdateWithoutUserInput = {
   maxOccurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  wallet?: Prisma.WalletUpdateOneRequiredWithoutRecurringTransactionsNestedInput
+  account?: Prisma.AccountUpdateOneRequiredWithoutRecurringTransactionsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutRecurringTransactionsNestedInput
   goal?: Prisma.GoalUpdateOneWithoutRecurringTransactionsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutRecurringNestedInput
@@ -1388,7 +1388,7 @@ export type RecurringTransactionUpdateWithoutUserInput = {
 
 export type RecurringTransactionUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   goalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
@@ -1411,7 +1411,7 @@ export type RecurringTransactionUncheckedUpdateWithoutUserInput = {
 
 export type RecurringTransactionUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   goalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
@@ -1431,7 +1431,7 @@ export type RecurringTransactionUncheckedUpdateManyWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type RecurringTransactionCreateManyWalletInput = {
+export type RecurringTransactionCreateManyAccountInput = {
   id?: string
   userId: string
   categoryId?: string | null
@@ -1453,7 +1453,7 @@ export type RecurringTransactionCreateManyWalletInput = {
   updatedAt?: Date | string
 }
 
-export type RecurringTransactionUpdateWithoutWalletInput = {
+export type RecurringTransactionUpdateWithoutAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1476,7 +1476,7 @@ export type RecurringTransactionUpdateWithoutWalletInput = {
   transactions?: Prisma.TransactionUpdateManyWithoutRecurringNestedInput
 }
 
-export type RecurringTransactionUncheckedUpdateWithoutWalletInput = {
+export type RecurringTransactionUncheckedUpdateWithoutAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1499,7 +1499,7 @@ export type RecurringTransactionUncheckedUpdateWithoutWalletInput = {
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutRecurringNestedInput
 }
 
-export type RecurringTransactionUncheckedUpdateManyWithoutWalletInput = {
+export type RecurringTransactionUncheckedUpdateManyWithoutAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1524,7 +1524,7 @@ export type RecurringTransactionUncheckedUpdateManyWithoutWalletInput = {
 export type RecurringTransactionCreateManyCategoryInput = {
   id?: string
   userId: string
-  walletId: string
+  accountId: string
   goalId?: string | null
   type: $Enums.TransactionType
   name: string
@@ -1561,7 +1561,7 @@ export type RecurringTransactionUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutRecurringTransactionsNestedInput
-  wallet?: Prisma.WalletUpdateOneRequiredWithoutRecurringTransactionsNestedInput
+  account?: Prisma.AccountUpdateOneRequiredWithoutRecurringTransactionsNestedInput
   goal?: Prisma.GoalUpdateOneWithoutRecurringTransactionsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutRecurringNestedInput
 }
@@ -1569,7 +1569,7 @@ export type RecurringTransactionUpdateWithoutCategoryInput = {
 export type RecurringTransactionUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   goalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1592,7 +1592,7 @@ export type RecurringTransactionUncheckedUpdateWithoutCategoryInput = {
 export type RecurringTransactionUncheckedUpdateManyWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   goalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1614,7 +1614,7 @@ export type RecurringTransactionUncheckedUpdateManyWithoutCategoryInput = {
 export type RecurringTransactionCreateManyGoalInput = {
   id?: string
   userId: string
-  walletId: string
+  accountId: string
   categoryId?: string | null
   type: $Enums.TransactionType
   name: string
@@ -1651,7 +1651,7 @@ export type RecurringTransactionUpdateWithoutGoalInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutRecurringTransactionsNestedInput
-  wallet?: Prisma.WalletUpdateOneRequiredWithoutRecurringTransactionsNestedInput
+  account?: Prisma.AccountUpdateOneRequiredWithoutRecurringTransactionsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutRecurringTransactionsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutRecurringNestedInput
 }
@@ -1659,7 +1659,7 @@ export type RecurringTransactionUpdateWithoutGoalInput = {
 export type RecurringTransactionUncheckedUpdateWithoutGoalInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1682,7 +1682,7 @@ export type RecurringTransactionUncheckedUpdateWithoutGoalInput = {
 export type RecurringTransactionUncheckedUpdateManyWithoutGoalInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1735,7 +1735,7 @@ export type RecurringTransactionCountOutputTypeCountTransactionsArgs<ExtArgs ext
 export type RecurringTransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  walletId?: boolean
+  accountId?: boolean
   categoryId?: boolean
   goalId?: boolean
   type?: boolean
@@ -1754,7 +1754,7 @@ export type RecurringTransactionSelect<ExtArgs extends runtime.Types.Extensions.
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
+  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.RecurringTransaction$categoryArgs<ExtArgs>
   goal?: boolean | Prisma.RecurringTransaction$goalArgs<ExtArgs>
   transactions?: boolean | Prisma.RecurringTransaction$transactionsArgs<ExtArgs>
@@ -1764,7 +1764,7 @@ export type RecurringTransactionSelect<ExtArgs extends runtime.Types.Extensions.
 export type RecurringTransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  walletId?: boolean
+  accountId?: boolean
   categoryId?: boolean
   goalId?: boolean
   type?: boolean
@@ -1783,7 +1783,7 @@ export type RecurringTransactionSelectCreateManyAndReturn<ExtArgs extends runtim
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
+  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.RecurringTransaction$categoryArgs<ExtArgs>
   goal?: boolean | Prisma.RecurringTransaction$goalArgs<ExtArgs>
 }, ExtArgs["result"]["recurringTransaction"]>
@@ -1791,7 +1791,7 @@ export type RecurringTransactionSelectCreateManyAndReturn<ExtArgs extends runtim
 export type RecurringTransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  walletId?: boolean
+  accountId?: boolean
   categoryId?: boolean
   goalId?: boolean
   type?: boolean
@@ -1810,7 +1810,7 @@ export type RecurringTransactionSelectUpdateManyAndReturn<ExtArgs extends runtim
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
+  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.RecurringTransaction$categoryArgs<ExtArgs>
   goal?: boolean | Prisma.RecurringTransaction$goalArgs<ExtArgs>
 }, ExtArgs["result"]["recurringTransaction"]>
@@ -1818,7 +1818,7 @@ export type RecurringTransactionSelectUpdateManyAndReturn<ExtArgs extends runtim
 export type RecurringTransactionSelectScalar = {
   id?: boolean
   userId?: boolean
-  walletId?: boolean
+  accountId?: boolean
   categoryId?: boolean
   goalId?: boolean
   type?: boolean
@@ -1838,10 +1838,10 @@ export type RecurringTransactionSelectScalar = {
   updatedAt?: boolean
 }
 
-export type RecurringTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "walletId" | "categoryId" | "goalId" | "type" | "name" | "amount" | "note" | "frequency" | "customDays" | "startDate" | "endDate" | "nextDueAt" | "lastRunAt" | "isActive" | "occurrenceCount" | "maxOccurrences" | "createdAt" | "updatedAt", ExtArgs["result"]["recurringTransaction"]>
+export type RecurringTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "accountId" | "categoryId" | "goalId" | "type" | "name" | "amount" | "note" | "frequency" | "customDays" | "startDate" | "endDate" | "nextDueAt" | "lastRunAt" | "isActive" | "occurrenceCount" | "maxOccurrences" | "createdAt" | "updatedAt", ExtArgs["result"]["recurringTransaction"]>
 export type RecurringTransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
+  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.RecurringTransaction$categoryArgs<ExtArgs>
   goal?: boolean | Prisma.RecurringTransaction$goalArgs<ExtArgs>
   transactions?: boolean | Prisma.RecurringTransaction$transactionsArgs<ExtArgs>
@@ -1849,13 +1849,13 @@ export type RecurringTransactionInclude<ExtArgs extends runtime.Types.Extensions
 }
 export type RecurringTransactionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
+  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.RecurringTransaction$categoryArgs<ExtArgs>
   goal?: boolean | Prisma.RecurringTransaction$goalArgs<ExtArgs>
 }
 export type RecurringTransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
+  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.RecurringTransaction$categoryArgs<ExtArgs>
   goal?: boolean | Prisma.RecurringTransaction$goalArgs<ExtArgs>
 }
@@ -1864,7 +1864,7 @@ export type $RecurringTransactionPayload<ExtArgs extends runtime.Types.Extension
   name: "RecurringTransaction"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
-    wallet: Prisma.$WalletPayload<ExtArgs>
+    account: Prisma.$AccountPayload<ExtArgs>
     category: Prisma.$CategoryPayload<ExtArgs> | null
     goal: Prisma.$GoalPayload<ExtArgs> | null
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
@@ -1872,7 +1872,7 @@ export type $RecurringTransactionPayload<ExtArgs extends runtime.Types.Extension
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
-    walletId: string
+    accountId: string
     categoryId: string | null
     goalId: string | null
     type: $Enums.TransactionType
@@ -2285,7 +2285,7 @@ readonly fields: RecurringTransactionFieldRefs;
 export interface Prisma__RecurringTransactionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  wallet<T extends Prisma.WalletDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WalletDefaultArgs<ExtArgs>>): Prisma.Prisma__WalletClient<runtime.Types.Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  account<T extends Prisma.AccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccountDefaultArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   category<T extends Prisma.RecurringTransaction$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RecurringTransaction$categoryArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   goal<T extends Prisma.RecurringTransaction$goalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RecurringTransaction$goalArgs<ExtArgs>>): Prisma.Prisma__GoalClient<runtime.Types.Result.GetResult<Prisma.$GoalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   transactions<T extends Prisma.RecurringTransaction$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RecurringTransaction$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2320,7 +2320,7 @@ export interface Prisma__RecurringTransactionClient<T, Null = never, ExtArgs ext
 export interface RecurringTransactionFieldRefs {
   readonly id: Prisma.FieldRef<"RecurringTransaction", 'String'>
   readonly userId: Prisma.FieldRef<"RecurringTransaction", 'String'>
-  readonly walletId: Prisma.FieldRef<"RecurringTransaction", 'String'>
+  readonly accountId: Prisma.FieldRef<"RecurringTransaction", 'String'>
   readonly categoryId: Prisma.FieldRef<"RecurringTransaction", 'String'>
   readonly goalId: Prisma.FieldRef<"RecurringTransaction", 'String'>
   readonly type: Prisma.FieldRef<"RecurringTransaction", 'TransactionType'>

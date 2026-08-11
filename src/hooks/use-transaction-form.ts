@@ -1,4 +1,4 @@
-// use-transaction-form.ts
+// src/hooks/use-transaction-form.ts
 "use client"
 
 import * as React from "react"
@@ -8,16 +8,16 @@ import type { SerializedTransaction, TransactionFormData } from "@/src/types/tra
 import type { SerializedRecurring, RecurringUIData } from "@/src/types/recurring"
 
 const INITIAL_FORM_DATA: TransactionFormData = {
-  type:           "",
+  type:           "EXPENSE",
   name:           "",
   amount:         "",
-  walletId:       "",
+  accountId:      "",
   categoryId:     "",
   date:           new Date().toISOString().split("T")[0],
   note:           "",
-  toWalletId:     "",
+  status:         "PENDING",
+  toAccountId:    "",
   transferFee:    "",
-  amountReceived: "",
 }
 
 type Mode = "add" | "edit"
@@ -27,23 +27,31 @@ export type AddedPayload =
   | { kind: "recurring";   data: SerializedRecurring }
 
 interface UseTransactionFormOptions {
-  mode:             Mode
-  transaction?:     SerializedTransaction
-  recurring?:       RecurringUIData
-  onChange?:        (key: keyof SerializedTransaction, value: any) => void
-  onAdd?:           (payload: AddedPayload) => void
-  submitRef?:       React.MutableRefObject<(() => void) | null>
-  onLoadingChange?: (loading: boolean) => void
-  onValidChange?:   (valid: boolean) => void
+  mode:              Mode
+  recurring?:        RecurringUIData
+  onChange?:         (key: keyof SerializedTransaction, value: any) => void
+  onAdd?:            (payload: AddedPayload) => void
+  submitRef?:        React.MutableRefObject<(() => void) | null>
+  onLoadingChange?:  (loading: boolean) => void
+  onValidChange?:    (valid: boolean) => void
+  onAfterAdd?:       () => void
+  /** Pre-select this account when opening in "add" mode, e.g. from an account's detail page */
+  initialAccountId?: string
 }
 
 export function useTransactionForm({
   mode, onChange, onAdd, recurring,
-  submitRef, onLoadingChange, onValidChange,
+  submitRef, onLoadingChange, onValidChange, onAfterAdd,
+  initialAccountId,
 }: UseTransactionFormOptions) {
-  const [formData, setFormData] = React.useState<TransactionFormData>(INITIAL_FORM_DATA)
+  const [formData, setFormData] = React.useState<TransactionFormData>(() =>
+    initialAccountId
+      ? { ...INITIAL_FORM_DATA, accountId: initialAccountId }
+      : INITIAL_FORM_DATA
+  )
   const [loading,  setLoading]  = React.useState(false)
   const [error,    setError]    = React.useState<string | null>(null)
+  const [submitted, setSubmitted] = React.useState(false)
 
   const onValidChangeRef   = React.useRef(onValidChange)
   const onLoadingChangeRef = React.useRef(onLoadingChange)
@@ -58,13 +66,13 @@ export function useTransactionForm({
     const isTransfer = formData.type === "TRANSFER"
 
     const baseValid =
-      !!formData.type     &&
-      !!formData.walletId &&
-      !!formData.amount   &&
+      !!formData.type      &&
+      !!formData.accountId &&
+      !!formData.amount    &&
       !isNaN(parseFloat(formData.amount)) &&
       parseFloat(formData.amount) > 0 &&
       !!formData.date &&
-      (isTransfer ? !!formData.toWalletId : true)
+      (isTransfer ? !!formData.toAccountId : true)
 
     if (!baseValid) return false
 
@@ -75,7 +83,7 @@ export function useTransactionForm({
 
     return true
   }, [
-    formData.type, formData.walletId, formData.toWalletId,
+    formData.type, formData.accountId, formData.toAccountId,
     formData.amount, formData.date, mode,
     isRecurringAdd, recurring?.frequency, recurring?.customDays,
   ])
@@ -83,8 +91,6 @@ export function useTransactionForm({
   React.useEffect(() => { onValidChangeRef.current?.(isValid)   }, [isValid])
   React.useEffect(() => { onLoadingChangeRef.current?.(loading) }, [loading])
 
-  // Stable ref so submitRef always calls the latest handleSubmit
-  // without needing to be in the dep array
   const handleSubmitRef = React.useRef<() => void>(() => {})
   React.useEffect(() => {
     if (submitRef) submitRef.current = () => handleSubmitRef.current()
@@ -99,6 +105,7 @@ export function useTransactionForm({
   }
 
   async function handleSubmit() {
+    setSubmitted(true)
     setLoading(true)
     setError(null)
     try {
@@ -107,7 +114,7 @@ export function useTransactionForm({
           type:           formData.type as "INCOME" | "EXPENSE",
           name:           formData.name,
           amount:         formData.amount,
-          walletId:       formData.walletId,
+          accountId:      formData.accountId,
           categoryId:     formData.categoryId,
           frequency:      recurring!.frequency,
           customDays:     recurring!.customDays,
@@ -119,9 +126,13 @@ export function useTransactionForm({
         onAdd?.({ kind: "recurring", data: saved })
       } else {
         const saved = await createTransaction(formData)
-        onAdd?.({ kind: "transaction", data: saved })  // ← removed incorrect cast
+        onAdd?.({ kind: "transaction", data: saved })
       }
-      setFormData(INITIAL_FORM_DATA)
+      setFormData(initialAccountId
+        ? { ...INITIAL_FORM_DATA, accountId: initialAccountId }
+        : INITIAL_FORM_DATA
+      )
+      onAfterAdd?.()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong")
     } finally {
@@ -134,6 +145,7 @@ export function useTransactionForm({
   return {
     formData, setFormData,
     loading, error,
+    submitted,
     handleChange, handleSubmit,
   }
 }

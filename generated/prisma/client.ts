@@ -47,25 +47,40 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
- * Model Wallet
+ * Model Account
  * 
  */
-export type Wallet = Prisma.WalletModel
+export type Account = Prisma.AccountModel
 /**
- * Model Asset
+ * Model NetWorthSnapshot
  * 
  */
-export type Asset = Prisma.AssetModel
+export type NetWorthSnapshot = Prisma.NetWorthSnapshotModel
 /**
  * Model Category
  * 
  */
 export type Category = Prisma.CategoryModel
 /**
- * Model CategoryRule
+ * Model Tag
  * 
  */
-export type CategoryRule = Prisma.CategoryRuleModel
+export type Tag = Prisma.TagModel
+/**
+ * Model Rule
+ * 
+ */
+export type Rule = Prisma.RuleModel
+/**
+ * Model RuleCondition
+ * 
+ */
+export type RuleCondition = Prisma.RuleConditionModel
+/**
+ * Model RuleAction
+ * 
+ */
+export type RuleAction = Prisma.RuleActionModel
 /**
  * Model RecurringTransaction
  * 
@@ -76,6 +91,16 @@ export type RecurringTransaction = Prisma.RecurringTransactionModel
  * 
  */
 export type Transaction = Prisma.TransactionModel
+/**
+ * Model TransactionTag
+ * 
+ */
+export type TransactionTag = Prisma.TransactionTagModel
+/**
+ * Model TransactionSplit
+ * 
+ */
+export type TransactionSplit = Prisma.TransactionSplitModel
 /**
  * Model Budget
  * 

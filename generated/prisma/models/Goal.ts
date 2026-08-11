@@ -46,12 +46,11 @@ export type GoalMinAggregateOutputType = {
   description: string | null
   icon: string | null
   color: string | null
-  currency: string | null
   targetAmount: runtime.Decimal | null
   deadline: Date | null
   status: $Enums.GoalStatus | null
   isSinkingFund: boolean | null
-  linkedWalletId: string | null
+  linkedAccountId: string | null
   allocatedAmount: runtime.Decimal | null
   monthlyContribution: runtime.Decimal | null
   deletedAt: Date | null
@@ -67,12 +66,11 @@ export type GoalMaxAggregateOutputType = {
   description: string | null
   icon: string | null
   color: string | null
-  currency: string | null
   targetAmount: runtime.Decimal | null
   deadline: Date | null
   status: $Enums.GoalStatus | null
   isSinkingFund: boolean | null
-  linkedWalletId: string | null
+  linkedAccountId: string | null
   allocatedAmount: runtime.Decimal | null
   monthlyContribution: runtime.Decimal | null
   deletedAt: Date | null
@@ -88,12 +86,11 @@ export type GoalCountAggregateOutputType = {
   description: number
   icon: number
   color: number
-  currency: number
   targetAmount: number
   deadline: number
   status: number
   isSinkingFund: number
-  linkedWalletId: number
+  linkedAccountId: number
   allocatedAmount: number
   monthlyContribution: number
   deletedAt: number
@@ -123,12 +120,11 @@ export type GoalMinAggregateInputType = {
   description?: true
   icon?: true
   color?: true
-  currency?: true
   targetAmount?: true
   deadline?: true
   status?: true
   isSinkingFund?: true
-  linkedWalletId?: true
+  linkedAccountId?: true
   allocatedAmount?: true
   monthlyContribution?: true
   deletedAt?: true
@@ -144,12 +140,11 @@ export type GoalMaxAggregateInputType = {
   description?: true
   icon?: true
   color?: true
-  currency?: true
   targetAmount?: true
   deadline?: true
   status?: true
   isSinkingFund?: true
-  linkedWalletId?: true
+  linkedAccountId?: true
   allocatedAmount?: true
   monthlyContribution?: true
   deletedAt?: true
@@ -165,12 +160,11 @@ export type GoalCountAggregateInputType = {
   description?: true
   icon?: true
   color?: true
-  currency?: true
   targetAmount?: true
   deadline?: true
   status?: true
   isSinkingFund?: true
-  linkedWalletId?: true
+  linkedAccountId?: true
   allocatedAmount?: true
   monthlyContribution?: true
   deletedAt?: true
@@ -273,12 +267,11 @@ export type GoalGroupByOutputType = {
   description: string | null
   icon: string | null
   color: string | null
-  currency: string
   targetAmount: runtime.Decimal
   deadline: Date | null
   status: $Enums.GoalStatus
   isSinkingFund: boolean
-  linkedWalletId: string | null
+  linkedAccountId: string | null
   allocatedAmount: runtime.Decimal
   monthlyContribution: runtime.Decimal | null
   deletedAt: Date | null
@@ -317,12 +310,11 @@ export type GoalWhereInput = {
   description?: Prisma.StringNullableFilter<"Goal"> | string | null
   icon?: Prisma.StringNullableFilter<"Goal"> | string | null
   color?: Prisma.StringNullableFilter<"Goal"> | string | null
-  currency?: Prisma.StringFilter<"Goal"> | string
   targetAmount?: Prisma.DecimalFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.DateTimeNullableFilter<"Goal"> | Date | string | null
   status?: Prisma.EnumGoalStatusFilter<"Goal"> | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFilter<"Goal"> | boolean
-  linkedWalletId?: Prisma.StringNullableFilter<"Goal"> | string | null
+  linkedAccountId?: Prisma.StringNullableFilter<"Goal"> | string | null
   allocatedAmount?: Prisma.DecimalFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.DecimalNullableFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.DateTimeNullableFilter<"Goal"> | Date | string | null
@@ -330,9 +322,10 @@ export type GoalWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Goal"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
-  linkedWallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
+  linkedAccount?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
   contributions?: Prisma.TransactionListRelationFilter
   recurringTransactions?: Prisma.RecurringTransactionListRelationFilter
+  ruleActions?: Prisma.RuleActionListRelationFilter
 }
 
 export type GoalOrderByWithRelationInput = {
@@ -343,12 +336,11 @@ export type GoalOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   icon?: Prisma.SortOrderInput | Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
-  currency?: Prisma.SortOrder
   targetAmount?: Prisma.SortOrder
   deadline?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   isSinkingFund?: Prisma.SortOrder
-  linkedWalletId?: Prisma.SortOrderInput | Prisma.SortOrder
+  linkedAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   allocatedAmount?: Prisma.SortOrder
   monthlyContribution?: Prisma.SortOrderInput | Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -356,9 +348,10 @@ export type GoalOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   category?: Prisma.CategoryOrderByWithRelationInput
-  linkedWallet?: Prisma.WalletOrderByWithRelationInput
+  linkedAccount?: Prisma.AccountOrderByWithRelationInput
   contributions?: Prisma.TransactionOrderByRelationAggregateInput
   recurringTransactions?: Prisma.RecurringTransactionOrderByRelationAggregateInput
+  ruleActions?: Prisma.RuleActionOrderByRelationAggregateInput
 }
 
 export type GoalWhereUniqueInput = Prisma.AtLeast<{
@@ -372,12 +365,11 @@ export type GoalWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Goal"> | string | null
   icon?: Prisma.StringNullableFilter<"Goal"> | string | null
   color?: Prisma.StringNullableFilter<"Goal"> | string | null
-  currency?: Prisma.StringFilter<"Goal"> | string
   targetAmount?: Prisma.DecimalFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.DateTimeNullableFilter<"Goal"> | Date | string | null
   status?: Prisma.EnumGoalStatusFilter<"Goal"> | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFilter<"Goal"> | boolean
-  linkedWalletId?: Prisma.StringNullableFilter<"Goal"> | string | null
+  linkedAccountId?: Prisma.StringNullableFilter<"Goal"> | string | null
   allocatedAmount?: Prisma.DecimalFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.DecimalNullableFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.DateTimeNullableFilter<"Goal"> | Date | string | null
@@ -385,9 +377,10 @@ export type GoalWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Goal"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
-  linkedWallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
+  linkedAccount?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
   contributions?: Prisma.TransactionListRelationFilter
   recurringTransactions?: Prisma.RecurringTransactionListRelationFilter
+  ruleActions?: Prisma.RuleActionListRelationFilter
 }, "id">
 
 export type GoalOrderByWithAggregationInput = {
@@ -398,12 +391,11 @@ export type GoalOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   icon?: Prisma.SortOrderInput | Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
-  currency?: Prisma.SortOrder
   targetAmount?: Prisma.SortOrder
   deadline?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   isSinkingFund?: Prisma.SortOrder
-  linkedWalletId?: Prisma.SortOrderInput | Prisma.SortOrder
+  linkedAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   allocatedAmount?: Prisma.SortOrder
   monthlyContribution?: Prisma.SortOrderInput | Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -427,12 +419,11 @@ export type GoalScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Goal"> | string | null
   icon?: Prisma.StringNullableWithAggregatesFilter<"Goal"> | string | null
   color?: Prisma.StringNullableWithAggregatesFilter<"Goal"> | string | null
-  currency?: Prisma.StringWithAggregatesFilter<"Goal"> | string
   targetAmount?: Prisma.DecimalWithAggregatesFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.DateTimeNullableWithAggregatesFilter<"Goal"> | Date | string | null
   status?: Prisma.EnumGoalStatusWithAggregatesFilter<"Goal"> | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolWithAggregatesFilter<"Goal"> | boolean
-  linkedWalletId?: Prisma.StringNullableWithAggregatesFilter<"Goal"> | string | null
+  linkedAccountId?: Prisma.StringNullableWithAggregatesFilter<"Goal"> | string | null
   allocatedAmount?: Prisma.DecimalWithAggregatesFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.DecimalNullableWithAggregatesFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Goal"> | Date | string | null
@@ -446,7 +437,6 @@ export type GoalCreateInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
@@ -458,9 +448,10 @@ export type GoalCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutGoalsInput
   category?: Prisma.CategoryCreateNestedOneWithoutGoalsInput
-  linkedWallet?: Prisma.WalletCreateNestedOneWithoutGoalsInput
+  linkedAccount?: Prisma.AccountCreateNestedOneWithoutGoalsInput
   contributions?: Prisma.TransactionCreateNestedManyWithoutGoalInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutGoalInput
 }
 
 export type GoalUncheckedCreateInput = {
@@ -471,12 +462,11 @@ export type GoalUncheckedCreateInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
   isSinkingFund?: boolean
-  linkedWalletId?: string | null
+  linkedAccountId?: string | null
   allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Date | string | null
@@ -484,6 +474,7 @@ export type GoalUncheckedCreateInput = {
   updatedAt?: Date | string
   contributions?: Prisma.TransactionUncheckedCreateNestedManyWithoutGoalInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutGoalInput
 }
 
 export type GoalUpdateInput = {
@@ -492,7 +483,6 @@ export type GoalUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
@@ -504,9 +494,10 @@ export type GoalUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutGoalsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutGoalsNestedInput
-  linkedWallet?: Prisma.WalletUpdateOneWithoutGoalsNestedInput
+  linkedAccount?: Prisma.AccountUpdateOneWithoutGoalsNestedInput
   contributions?: Prisma.TransactionUpdateManyWithoutGoalNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalUncheckedUpdateInput = {
@@ -517,12 +508,11 @@ export type GoalUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  linkedWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -530,6 +520,7 @@ export type GoalUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contributions?: Prisma.TransactionUncheckedUpdateManyWithoutGoalNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalCreateManyInput = {
@@ -540,12 +531,11 @@ export type GoalCreateManyInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
   isSinkingFund?: boolean
-  linkedWalletId?: string | null
+  linkedAccountId?: string | null
   allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Date | string | null
@@ -559,7 +549,6 @@ export type GoalUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
@@ -579,12 +568,11 @@ export type GoalUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  linkedWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -615,12 +603,11 @@ export type GoalCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   icon?: Prisma.SortOrder
   color?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
   targetAmount?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isSinkingFund?: Prisma.SortOrder
-  linkedWalletId?: Prisma.SortOrder
+  linkedAccountId?: Prisma.SortOrder
   allocatedAmount?: Prisma.SortOrder
   monthlyContribution?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -642,12 +629,11 @@ export type GoalMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   icon?: Prisma.SortOrder
   color?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
   targetAmount?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isSinkingFund?: Prisma.SortOrder
-  linkedWalletId?: Prisma.SortOrder
+  linkedAccountId?: Prisma.SortOrder
   allocatedAmount?: Prisma.SortOrder
   monthlyContribution?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -663,12 +649,11 @@ export type GoalMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   icon?: Prisma.SortOrder
   color?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
   targetAmount?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isSinkingFund?: Prisma.SortOrder
-  linkedWalletId?: Prisma.SortOrder
+  linkedAccountId?: Prisma.SortOrder
   allocatedAmount?: Prisma.SortOrder
   monthlyContribution?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -724,45 +709,45 @@ export type GoalUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.GoalScalarWhereInput | Prisma.GoalScalarWhereInput[]
 }
 
-export type GoalCreateNestedManyWithoutLinkedWalletInput = {
-  create?: Prisma.XOR<Prisma.GoalCreateWithoutLinkedWalletInput, Prisma.GoalUncheckedCreateWithoutLinkedWalletInput> | Prisma.GoalCreateWithoutLinkedWalletInput[] | Prisma.GoalUncheckedCreateWithoutLinkedWalletInput[]
-  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutLinkedWalletInput | Prisma.GoalCreateOrConnectWithoutLinkedWalletInput[]
-  createMany?: Prisma.GoalCreateManyLinkedWalletInputEnvelope
+export type GoalCreateNestedManyWithoutLinkedAccountInput = {
+  create?: Prisma.XOR<Prisma.GoalCreateWithoutLinkedAccountInput, Prisma.GoalUncheckedCreateWithoutLinkedAccountInput> | Prisma.GoalCreateWithoutLinkedAccountInput[] | Prisma.GoalUncheckedCreateWithoutLinkedAccountInput[]
+  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutLinkedAccountInput | Prisma.GoalCreateOrConnectWithoutLinkedAccountInput[]
+  createMany?: Prisma.GoalCreateManyLinkedAccountInputEnvelope
   connect?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
 }
 
-export type GoalUncheckedCreateNestedManyWithoutLinkedWalletInput = {
-  create?: Prisma.XOR<Prisma.GoalCreateWithoutLinkedWalletInput, Prisma.GoalUncheckedCreateWithoutLinkedWalletInput> | Prisma.GoalCreateWithoutLinkedWalletInput[] | Prisma.GoalUncheckedCreateWithoutLinkedWalletInput[]
-  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutLinkedWalletInput | Prisma.GoalCreateOrConnectWithoutLinkedWalletInput[]
-  createMany?: Prisma.GoalCreateManyLinkedWalletInputEnvelope
+export type GoalUncheckedCreateNestedManyWithoutLinkedAccountInput = {
+  create?: Prisma.XOR<Prisma.GoalCreateWithoutLinkedAccountInput, Prisma.GoalUncheckedCreateWithoutLinkedAccountInput> | Prisma.GoalCreateWithoutLinkedAccountInput[] | Prisma.GoalUncheckedCreateWithoutLinkedAccountInput[]
+  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutLinkedAccountInput | Prisma.GoalCreateOrConnectWithoutLinkedAccountInput[]
+  createMany?: Prisma.GoalCreateManyLinkedAccountInputEnvelope
   connect?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
 }
 
-export type GoalUpdateManyWithoutLinkedWalletNestedInput = {
-  create?: Prisma.XOR<Prisma.GoalCreateWithoutLinkedWalletInput, Prisma.GoalUncheckedCreateWithoutLinkedWalletInput> | Prisma.GoalCreateWithoutLinkedWalletInput[] | Prisma.GoalUncheckedCreateWithoutLinkedWalletInput[]
-  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutLinkedWalletInput | Prisma.GoalCreateOrConnectWithoutLinkedWalletInput[]
-  upsert?: Prisma.GoalUpsertWithWhereUniqueWithoutLinkedWalletInput | Prisma.GoalUpsertWithWhereUniqueWithoutLinkedWalletInput[]
-  createMany?: Prisma.GoalCreateManyLinkedWalletInputEnvelope
+export type GoalUpdateManyWithoutLinkedAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.GoalCreateWithoutLinkedAccountInput, Prisma.GoalUncheckedCreateWithoutLinkedAccountInput> | Prisma.GoalCreateWithoutLinkedAccountInput[] | Prisma.GoalUncheckedCreateWithoutLinkedAccountInput[]
+  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutLinkedAccountInput | Prisma.GoalCreateOrConnectWithoutLinkedAccountInput[]
+  upsert?: Prisma.GoalUpsertWithWhereUniqueWithoutLinkedAccountInput | Prisma.GoalUpsertWithWhereUniqueWithoutLinkedAccountInput[]
+  createMany?: Prisma.GoalCreateManyLinkedAccountInputEnvelope
   set?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
   disconnect?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
   delete?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
   connect?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
-  update?: Prisma.GoalUpdateWithWhereUniqueWithoutLinkedWalletInput | Prisma.GoalUpdateWithWhereUniqueWithoutLinkedWalletInput[]
-  updateMany?: Prisma.GoalUpdateManyWithWhereWithoutLinkedWalletInput | Prisma.GoalUpdateManyWithWhereWithoutLinkedWalletInput[]
+  update?: Prisma.GoalUpdateWithWhereUniqueWithoutLinkedAccountInput | Prisma.GoalUpdateWithWhereUniqueWithoutLinkedAccountInput[]
+  updateMany?: Prisma.GoalUpdateManyWithWhereWithoutLinkedAccountInput | Prisma.GoalUpdateManyWithWhereWithoutLinkedAccountInput[]
   deleteMany?: Prisma.GoalScalarWhereInput | Prisma.GoalScalarWhereInput[]
 }
 
-export type GoalUncheckedUpdateManyWithoutLinkedWalletNestedInput = {
-  create?: Prisma.XOR<Prisma.GoalCreateWithoutLinkedWalletInput, Prisma.GoalUncheckedCreateWithoutLinkedWalletInput> | Prisma.GoalCreateWithoutLinkedWalletInput[] | Prisma.GoalUncheckedCreateWithoutLinkedWalletInput[]
-  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutLinkedWalletInput | Prisma.GoalCreateOrConnectWithoutLinkedWalletInput[]
-  upsert?: Prisma.GoalUpsertWithWhereUniqueWithoutLinkedWalletInput | Prisma.GoalUpsertWithWhereUniqueWithoutLinkedWalletInput[]
-  createMany?: Prisma.GoalCreateManyLinkedWalletInputEnvelope
+export type GoalUncheckedUpdateManyWithoutLinkedAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.GoalCreateWithoutLinkedAccountInput, Prisma.GoalUncheckedCreateWithoutLinkedAccountInput> | Prisma.GoalCreateWithoutLinkedAccountInput[] | Prisma.GoalUncheckedCreateWithoutLinkedAccountInput[]
+  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutLinkedAccountInput | Prisma.GoalCreateOrConnectWithoutLinkedAccountInput[]
+  upsert?: Prisma.GoalUpsertWithWhereUniqueWithoutLinkedAccountInput | Prisma.GoalUpsertWithWhereUniqueWithoutLinkedAccountInput[]
+  createMany?: Prisma.GoalCreateManyLinkedAccountInputEnvelope
   set?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
   disconnect?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
   delete?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
   connect?: Prisma.GoalWhereUniqueInput | Prisma.GoalWhereUniqueInput[]
-  update?: Prisma.GoalUpdateWithWhereUniqueWithoutLinkedWalletInput | Prisma.GoalUpdateWithWhereUniqueWithoutLinkedWalletInput[]
-  updateMany?: Prisma.GoalUpdateManyWithWhereWithoutLinkedWalletInput | Prisma.GoalUpdateManyWithWhereWithoutLinkedWalletInput[]
+  update?: Prisma.GoalUpdateWithWhereUniqueWithoutLinkedAccountInput | Prisma.GoalUpdateWithWhereUniqueWithoutLinkedAccountInput[]
+  updateMany?: Prisma.GoalUpdateManyWithWhereWithoutLinkedAccountInput | Prisma.GoalUpdateManyWithWhereWithoutLinkedAccountInput[]
   deleteMany?: Prisma.GoalScalarWhereInput | Prisma.GoalScalarWhereInput[]
 }
 
@@ -808,6 +793,22 @@ export type GoalUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.GoalScalarWhereInput | Prisma.GoalScalarWhereInput[]
 }
 
+export type GoalCreateNestedOneWithoutRuleActionsInput = {
+  create?: Prisma.XOR<Prisma.GoalCreateWithoutRuleActionsInput, Prisma.GoalUncheckedCreateWithoutRuleActionsInput>
+  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutRuleActionsInput
+  connect?: Prisma.GoalWhereUniqueInput
+}
+
+export type GoalUpdateOneWithoutRuleActionsNestedInput = {
+  create?: Prisma.XOR<Prisma.GoalCreateWithoutRuleActionsInput, Prisma.GoalUncheckedCreateWithoutRuleActionsInput>
+  connectOrCreate?: Prisma.GoalCreateOrConnectWithoutRuleActionsInput
+  upsert?: Prisma.GoalUpsertWithoutRuleActionsInput
+  disconnect?: Prisma.GoalWhereInput | boolean
+  delete?: Prisma.GoalWhereInput | boolean
+  connect?: Prisma.GoalWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GoalUpdateToOneWithWhereWithoutRuleActionsInput, Prisma.GoalUpdateWithoutRuleActionsInput>, Prisma.GoalUncheckedUpdateWithoutRuleActionsInput>
+}
+
 export type GoalCreateNestedOneWithoutRecurringTransactionsInput = {
   create?: Prisma.XOR<Prisma.GoalCreateWithoutRecurringTransactionsInput, Prisma.GoalUncheckedCreateWithoutRecurringTransactionsInput>
   connectOrCreate?: Prisma.GoalCreateOrConnectWithoutRecurringTransactionsInput
@@ -850,7 +851,6 @@ export type GoalCreateWithoutUserInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
@@ -861,9 +861,10 @@ export type GoalCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   category?: Prisma.CategoryCreateNestedOneWithoutGoalsInput
-  linkedWallet?: Prisma.WalletCreateNestedOneWithoutGoalsInput
+  linkedAccount?: Prisma.AccountCreateNestedOneWithoutGoalsInput
   contributions?: Prisma.TransactionCreateNestedManyWithoutGoalInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutGoalInput
 }
 
 export type GoalUncheckedCreateWithoutUserInput = {
@@ -873,12 +874,11 @@ export type GoalUncheckedCreateWithoutUserInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
   isSinkingFund?: boolean
-  linkedWalletId?: string | null
+  linkedAccountId?: string | null
   allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Date | string | null
@@ -886,6 +886,7 @@ export type GoalUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   contributions?: Prisma.TransactionUncheckedCreateNestedManyWithoutGoalInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutGoalInput
 }
 
 export type GoalCreateOrConnectWithoutUserInput = {
@@ -925,12 +926,11 @@ export type GoalScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"Goal"> | string | null
   icon?: Prisma.StringNullableFilter<"Goal"> | string | null
   color?: Prisma.StringNullableFilter<"Goal"> | string | null
-  currency?: Prisma.StringFilter<"Goal"> | string
   targetAmount?: Prisma.DecimalFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.DateTimeNullableFilter<"Goal"> | Date | string | null
   status?: Prisma.EnumGoalStatusFilter<"Goal"> | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFilter<"Goal"> | boolean
-  linkedWalletId?: Prisma.StringNullableFilter<"Goal"> | string | null
+  linkedAccountId?: Prisma.StringNullableFilter<"Goal"> | string | null
   allocatedAmount?: Prisma.DecimalFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.DecimalNullableFilter<"Goal"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.DateTimeNullableFilter<"Goal"> | Date | string | null
@@ -938,13 +938,12 @@ export type GoalScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Goal"> | Date | string
 }
 
-export type GoalCreateWithoutLinkedWalletInput = {
+export type GoalCreateWithoutLinkedAccountInput = {
   id?: string
   name: string
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
@@ -958,9 +957,10 @@ export type GoalCreateWithoutLinkedWalletInput = {
   category?: Prisma.CategoryCreateNestedOneWithoutGoalsInput
   contributions?: Prisma.TransactionCreateNestedManyWithoutGoalInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutGoalInput
 }
 
-export type GoalUncheckedCreateWithoutLinkedWalletInput = {
+export type GoalUncheckedCreateWithoutLinkedAccountInput = {
   id?: string
   userId: string
   categoryId?: string | null
@@ -968,7 +968,6 @@ export type GoalUncheckedCreateWithoutLinkedWalletInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
@@ -980,32 +979,33 @@ export type GoalUncheckedCreateWithoutLinkedWalletInput = {
   updatedAt?: Date | string
   contributions?: Prisma.TransactionUncheckedCreateNestedManyWithoutGoalInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutGoalInput
 }
 
-export type GoalCreateOrConnectWithoutLinkedWalletInput = {
+export type GoalCreateOrConnectWithoutLinkedAccountInput = {
   where: Prisma.GoalWhereUniqueInput
-  create: Prisma.XOR<Prisma.GoalCreateWithoutLinkedWalletInput, Prisma.GoalUncheckedCreateWithoutLinkedWalletInput>
+  create: Prisma.XOR<Prisma.GoalCreateWithoutLinkedAccountInput, Prisma.GoalUncheckedCreateWithoutLinkedAccountInput>
 }
 
-export type GoalCreateManyLinkedWalletInputEnvelope = {
-  data: Prisma.GoalCreateManyLinkedWalletInput | Prisma.GoalCreateManyLinkedWalletInput[]
+export type GoalCreateManyLinkedAccountInputEnvelope = {
+  data: Prisma.GoalCreateManyLinkedAccountInput | Prisma.GoalCreateManyLinkedAccountInput[]
   skipDuplicates?: boolean
 }
 
-export type GoalUpsertWithWhereUniqueWithoutLinkedWalletInput = {
+export type GoalUpsertWithWhereUniqueWithoutLinkedAccountInput = {
   where: Prisma.GoalWhereUniqueInput
-  update: Prisma.XOR<Prisma.GoalUpdateWithoutLinkedWalletInput, Prisma.GoalUncheckedUpdateWithoutLinkedWalletInput>
-  create: Prisma.XOR<Prisma.GoalCreateWithoutLinkedWalletInput, Prisma.GoalUncheckedCreateWithoutLinkedWalletInput>
+  update: Prisma.XOR<Prisma.GoalUpdateWithoutLinkedAccountInput, Prisma.GoalUncheckedUpdateWithoutLinkedAccountInput>
+  create: Prisma.XOR<Prisma.GoalCreateWithoutLinkedAccountInput, Prisma.GoalUncheckedCreateWithoutLinkedAccountInput>
 }
 
-export type GoalUpdateWithWhereUniqueWithoutLinkedWalletInput = {
+export type GoalUpdateWithWhereUniqueWithoutLinkedAccountInput = {
   where: Prisma.GoalWhereUniqueInput
-  data: Prisma.XOR<Prisma.GoalUpdateWithoutLinkedWalletInput, Prisma.GoalUncheckedUpdateWithoutLinkedWalletInput>
+  data: Prisma.XOR<Prisma.GoalUpdateWithoutLinkedAccountInput, Prisma.GoalUncheckedUpdateWithoutLinkedAccountInput>
 }
 
-export type GoalUpdateManyWithWhereWithoutLinkedWalletInput = {
+export type GoalUpdateManyWithWhereWithoutLinkedAccountInput = {
   where: Prisma.GoalScalarWhereInput
-  data: Prisma.XOR<Prisma.GoalUpdateManyMutationInput, Prisma.GoalUncheckedUpdateManyWithoutLinkedWalletInput>
+  data: Prisma.XOR<Prisma.GoalUpdateManyMutationInput, Prisma.GoalUncheckedUpdateManyWithoutLinkedAccountInput>
 }
 
 export type GoalCreateWithoutCategoryInput = {
@@ -1014,7 +1014,6 @@ export type GoalCreateWithoutCategoryInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
@@ -1025,9 +1024,10 @@ export type GoalCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutGoalsInput
-  linkedWallet?: Prisma.WalletCreateNestedOneWithoutGoalsInput
+  linkedAccount?: Prisma.AccountCreateNestedOneWithoutGoalsInput
   contributions?: Prisma.TransactionCreateNestedManyWithoutGoalInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutGoalInput
 }
 
 export type GoalUncheckedCreateWithoutCategoryInput = {
@@ -1037,12 +1037,11 @@ export type GoalUncheckedCreateWithoutCategoryInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
   isSinkingFund?: boolean
-  linkedWalletId?: string | null
+  linkedAccountId?: string | null
   allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Date | string | null
@@ -1050,6 +1049,7 @@ export type GoalUncheckedCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   contributions?: Prisma.TransactionUncheckedCreateNestedManyWithoutGoalInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutGoalInput
 }
 
 export type GoalCreateOrConnectWithoutCategoryInput = {
@@ -1078,13 +1078,12 @@ export type GoalUpdateManyWithWhereWithoutCategoryInput = {
   data: Prisma.XOR<Prisma.GoalUpdateManyMutationInput, Prisma.GoalUncheckedUpdateManyWithoutCategoryInput>
 }
 
-export type GoalCreateWithoutRecurringTransactionsInput = {
+export type GoalCreateWithoutRuleActionsInput = {
   id?: string
   name: string
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
@@ -1096,8 +1095,113 @@ export type GoalCreateWithoutRecurringTransactionsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutGoalsInput
   category?: Prisma.CategoryCreateNestedOneWithoutGoalsInput
-  linkedWallet?: Prisma.WalletCreateNestedOneWithoutGoalsInput
+  linkedAccount?: Prisma.AccountCreateNestedOneWithoutGoalsInput
   contributions?: Prisma.TransactionCreateNestedManyWithoutGoalInput
+  recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutGoalInput
+}
+
+export type GoalUncheckedCreateWithoutRuleActionsInput = {
+  id?: string
+  userId: string
+  categoryId?: string | null
+  name: string
+  description?: string | null
+  icon?: string | null
+  color?: string | null
+  targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deadline?: Date | string | null
+  status?: $Enums.GoalStatus
+  isSinkingFund?: boolean
+  linkedAccountId?: string | null
+  allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contributions?: Prisma.TransactionUncheckedCreateNestedManyWithoutGoalInput
+  recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutGoalInput
+}
+
+export type GoalCreateOrConnectWithoutRuleActionsInput = {
+  where: Prisma.GoalWhereUniqueInput
+  create: Prisma.XOR<Prisma.GoalCreateWithoutRuleActionsInput, Prisma.GoalUncheckedCreateWithoutRuleActionsInput>
+}
+
+export type GoalUpsertWithoutRuleActionsInput = {
+  update: Prisma.XOR<Prisma.GoalUpdateWithoutRuleActionsInput, Prisma.GoalUncheckedUpdateWithoutRuleActionsInput>
+  create: Prisma.XOR<Prisma.GoalCreateWithoutRuleActionsInput, Prisma.GoalUncheckedCreateWithoutRuleActionsInput>
+  where?: Prisma.GoalWhereInput
+}
+
+export type GoalUpdateToOneWithWhereWithoutRuleActionsInput = {
+  where?: Prisma.GoalWhereInput
+  data: Prisma.XOR<Prisma.GoalUpdateWithoutRuleActionsInput, Prisma.GoalUncheckedUpdateWithoutRuleActionsInput>
+}
+
+export type GoalUpdateWithoutRuleActionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
+  isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutGoalsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutGoalsNestedInput
+  linkedAccount?: Prisma.AccountUpdateOneWithoutGoalsNestedInput
+  contributions?: Prisma.TransactionUpdateManyWithoutGoalNestedInput
+  recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutGoalNestedInput
+}
+
+export type GoalUncheckedUpdateWithoutRuleActionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
+  isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  linkedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contributions?: Prisma.TransactionUncheckedUpdateManyWithoutGoalNestedInput
+  recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutGoalNestedInput
+}
+
+export type GoalCreateWithoutRecurringTransactionsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  icon?: string | null
+  color?: string | null
+  targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deadline?: Date | string | null
+  status?: $Enums.GoalStatus
+  isSinkingFund?: boolean
+  allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutGoalsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutGoalsInput
+  linkedAccount?: Prisma.AccountCreateNestedOneWithoutGoalsInput
+  contributions?: Prisma.TransactionCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutGoalInput
 }
 
 export type GoalUncheckedCreateWithoutRecurringTransactionsInput = {
@@ -1108,18 +1212,18 @@ export type GoalUncheckedCreateWithoutRecurringTransactionsInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
   isSinkingFund?: boolean
-  linkedWalletId?: string | null
+  linkedAccountId?: string | null
   allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   contributions?: Prisma.TransactionUncheckedCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutGoalInput
 }
 
 export type GoalCreateOrConnectWithoutRecurringTransactionsInput = {
@@ -1144,7 +1248,6 @@ export type GoalUpdateWithoutRecurringTransactionsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
@@ -1156,8 +1259,9 @@ export type GoalUpdateWithoutRecurringTransactionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutGoalsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutGoalsNestedInput
-  linkedWallet?: Prisma.WalletUpdateOneWithoutGoalsNestedInput
+  linkedAccount?: Prisma.AccountUpdateOneWithoutGoalsNestedInput
   contributions?: Prisma.TransactionUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalUncheckedUpdateWithoutRecurringTransactionsInput = {
@@ -1168,18 +1272,18 @@ export type GoalUncheckedUpdateWithoutRecurringTransactionsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  linkedWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contributions?: Prisma.TransactionUncheckedUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalCreateWithoutContributionsInput = {
@@ -1188,7 +1292,6 @@ export type GoalCreateWithoutContributionsInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
@@ -1200,8 +1303,9 @@ export type GoalCreateWithoutContributionsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutGoalsInput
   category?: Prisma.CategoryCreateNestedOneWithoutGoalsInput
-  linkedWallet?: Prisma.WalletCreateNestedOneWithoutGoalsInput
+  linkedAccount?: Prisma.AccountCreateNestedOneWithoutGoalsInput
   recurringTransactions?: Prisma.RecurringTransactionCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionCreateNestedManyWithoutGoalInput
 }
 
 export type GoalUncheckedCreateWithoutContributionsInput = {
@@ -1212,18 +1316,18 @@ export type GoalUncheckedCreateWithoutContributionsInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
   isSinkingFund?: boolean
-  linkedWalletId?: string | null
+  linkedAccountId?: string | null
   allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   recurringTransactions?: Prisma.RecurringTransactionUncheckedCreateNestedManyWithoutGoalInput
+  ruleActions?: Prisma.RuleActionUncheckedCreateNestedManyWithoutGoalInput
 }
 
 export type GoalCreateOrConnectWithoutContributionsInput = {
@@ -1248,7 +1352,6 @@ export type GoalUpdateWithoutContributionsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
@@ -1260,8 +1363,9 @@ export type GoalUpdateWithoutContributionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutGoalsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutGoalsNestedInput
-  linkedWallet?: Prisma.WalletUpdateOneWithoutGoalsNestedInput
+  linkedAccount?: Prisma.AccountUpdateOneWithoutGoalsNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalUncheckedUpdateWithoutContributionsInput = {
@@ -1272,18 +1376,18 @@ export type GoalUncheckedUpdateWithoutContributionsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  linkedWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalCreateManyUserInput = {
@@ -1293,12 +1397,11 @@ export type GoalCreateManyUserInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
   isSinkingFund?: boolean
-  linkedWalletId?: string | null
+  linkedAccountId?: string | null
   allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Date | string | null
@@ -1312,7 +1415,6 @@ export type GoalUpdateWithoutUserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
@@ -1323,9 +1425,10 @@ export type GoalUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneWithoutGoalsNestedInput
-  linkedWallet?: Prisma.WalletUpdateOneWithoutGoalsNestedInput
+  linkedAccount?: Prisma.AccountUpdateOneWithoutGoalsNestedInput
   contributions?: Prisma.TransactionUpdateManyWithoutGoalNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalUncheckedUpdateWithoutUserInput = {
@@ -1335,12 +1438,11 @@ export type GoalUncheckedUpdateWithoutUserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  linkedWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1348,6 +1450,7 @@ export type GoalUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contributions?: Prisma.TransactionUncheckedUpdateManyWithoutGoalNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalUncheckedUpdateManyWithoutUserInput = {
@@ -1357,12 +1460,11 @@ export type GoalUncheckedUpdateManyWithoutUserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  linkedWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1370,7 +1472,7 @@ export type GoalUncheckedUpdateManyWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type GoalCreateManyLinkedWalletInput = {
+export type GoalCreateManyLinkedAccountInput = {
   id?: string
   userId: string
   categoryId?: string | null
@@ -1378,7 +1480,6 @@ export type GoalCreateManyLinkedWalletInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
@@ -1390,13 +1491,12 @@ export type GoalCreateManyLinkedWalletInput = {
   updatedAt?: Date | string
 }
 
-export type GoalUpdateWithoutLinkedWalletInput = {
+export type GoalUpdateWithoutLinkedAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
@@ -1410,9 +1510,10 @@ export type GoalUpdateWithoutLinkedWalletInput = {
   category?: Prisma.CategoryUpdateOneWithoutGoalsNestedInput
   contributions?: Prisma.TransactionUpdateManyWithoutGoalNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutGoalNestedInput
 }
 
-export type GoalUncheckedUpdateWithoutLinkedWalletInput = {
+export type GoalUncheckedUpdateWithoutLinkedAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1420,7 +1521,6 @@ export type GoalUncheckedUpdateWithoutLinkedWalletInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
@@ -1432,9 +1532,10 @@ export type GoalUncheckedUpdateWithoutLinkedWalletInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contributions?: Prisma.TransactionUncheckedUpdateManyWithoutGoalNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutGoalNestedInput
 }
 
-export type GoalUncheckedUpdateManyWithoutLinkedWalletInput = {
+export type GoalUncheckedUpdateManyWithoutLinkedAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1442,7 +1543,6 @@ export type GoalUncheckedUpdateManyWithoutLinkedWalletInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
@@ -1461,12 +1561,11 @@ export type GoalCreateManyCategoryInput = {
   description?: string | null
   icon?: string | null
   color?: string | null
-  currency: string
   targetAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Date | string | null
   status?: $Enums.GoalStatus
   isSinkingFund?: boolean
-  linkedWalletId?: string | null
+  linkedAccountId?: string | null
   allocatedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Date | string | null
@@ -1480,7 +1579,6 @@ export type GoalUpdateWithoutCategoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
@@ -1491,9 +1589,10 @@ export type GoalUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutGoalsNestedInput
-  linkedWallet?: Prisma.WalletUpdateOneWithoutGoalsNestedInput
+  linkedAccount?: Prisma.AccountUpdateOneWithoutGoalsNestedInput
   contributions?: Prisma.TransactionUpdateManyWithoutGoalNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalUncheckedUpdateWithoutCategoryInput = {
@@ -1503,12 +1602,11 @@ export type GoalUncheckedUpdateWithoutCategoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  linkedWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1516,6 +1614,7 @@ export type GoalUncheckedUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contributions?: Prisma.TransactionUncheckedUpdateManyWithoutGoalNestedInput
   recurringTransactions?: Prisma.RecurringTransactionUncheckedUpdateManyWithoutGoalNestedInput
+  ruleActions?: Prisma.RuleActionUncheckedUpdateManyWithoutGoalNestedInput
 }
 
 export type GoalUncheckedUpdateManyWithoutCategoryInput = {
@@ -1525,12 +1624,11 @@ export type GoalUncheckedUpdateManyWithoutCategoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
   targetAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumGoalStatusFieldUpdateOperationsInput | $Enums.GoalStatus
   isSinkingFund?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  linkedWalletId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocatedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   monthlyContribution?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1546,11 +1644,13 @@ export type GoalUncheckedUpdateManyWithoutCategoryInput = {
 export type GoalCountOutputType = {
   contributions: number
   recurringTransactions: number
+  ruleActions: number
 }
 
 export type GoalCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   contributions?: boolean | GoalCountOutputTypeCountContributionsArgs
   recurringTransactions?: boolean | GoalCountOutputTypeCountRecurringTransactionsArgs
+  ruleActions?: boolean | GoalCountOutputTypeCountRuleActionsArgs
 }
 
 /**
@@ -1577,6 +1677,13 @@ export type GoalCountOutputTypeCountRecurringTransactionsArgs<ExtArgs extends ru
   where?: Prisma.RecurringTransactionWhereInput
 }
 
+/**
+ * GoalCountOutputType without action
+ */
+export type GoalCountOutputTypeCountRuleActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RuleActionWhereInput
+}
+
 
 export type GoalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1586,12 +1693,11 @@ export type GoalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   description?: boolean
   icon?: boolean
   color?: boolean
-  currency?: boolean
   targetAmount?: boolean
   deadline?: boolean
   status?: boolean
   isSinkingFund?: boolean
-  linkedWalletId?: boolean
+  linkedAccountId?: boolean
   allocatedAmount?: boolean
   monthlyContribution?: boolean
   deletedAt?: boolean
@@ -1599,9 +1705,10 @@ export type GoalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Goal$categoryArgs<ExtArgs>
-  linkedWallet?: boolean | Prisma.Goal$linkedWalletArgs<ExtArgs>
+  linkedAccount?: boolean | Prisma.Goal$linkedAccountArgs<ExtArgs>
   contributions?: boolean | Prisma.Goal$contributionsArgs<ExtArgs>
   recurringTransactions?: boolean | Prisma.Goal$recurringTransactionsArgs<ExtArgs>
+  ruleActions?: boolean | Prisma.Goal$ruleActionsArgs<ExtArgs>
   _count?: boolean | Prisma.GoalCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["goal"]>
 
@@ -1613,12 +1720,11 @@ export type GoalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   description?: boolean
   icon?: boolean
   color?: boolean
-  currency?: boolean
   targetAmount?: boolean
   deadline?: boolean
   status?: boolean
   isSinkingFund?: boolean
-  linkedWalletId?: boolean
+  linkedAccountId?: boolean
   allocatedAmount?: boolean
   monthlyContribution?: boolean
   deletedAt?: boolean
@@ -1626,7 +1732,7 @@ export type GoalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Goal$categoryArgs<ExtArgs>
-  linkedWallet?: boolean | Prisma.Goal$linkedWalletArgs<ExtArgs>
+  linkedAccount?: boolean | Prisma.Goal$linkedAccountArgs<ExtArgs>
 }, ExtArgs["result"]["goal"]>
 
 export type GoalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1637,12 +1743,11 @@ export type GoalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   description?: boolean
   icon?: boolean
   color?: boolean
-  currency?: boolean
   targetAmount?: boolean
   deadline?: boolean
   status?: boolean
   isSinkingFund?: boolean
-  linkedWalletId?: boolean
+  linkedAccountId?: boolean
   allocatedAmount?: boolean
   monthlyContribution?: boolean
   deletedAt?: boolean
@@ -1650,7 +1755,7 @@ export type GoalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Goal$categoryArgs<ExtArgs>
-  linkedWallet?: boolean | Prisma.Goal$linkedWalletArgs<ExtArgs>
+  linkedAccount?: boolean | Prisma.Goal$linkedAccountArgs<ExtArgs>
 }, ExtArgs["result"]["goal"]>
 
 export type GoalSelectScalar = {
@@ -1661,12 +1766,11 @@ export type GoalSelectScalar = {
   description?: boolean
   icon?: boolean
   color?: boolean
-  currency?: boolean
   targetAmount?: boolean
   deadline?: boolean
   status?: boolean
   isSinkingFund?: boolean
-  linkedWalletId?: boolean
+  linkedAccountId?: boolean
   allocatedAmount?: boolean
   monthlyContribution?: boolean
   deletedAt?: boolean
@@ -1674,24 +1778,25 @@ export type GoalSelectScalar = {
   updatedAt?: boolean
 }
 
-export type GoalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "categoryId" | "name" | "description" | "icon" | "color" | "currency" | "targetAmount" | "deadline" | "status" | "isSinkingFund" | "linkedWalletId" | "allocatedAmount" | "monthlyContribution" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["goal"]>
+export type GoalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "categoryId" | "name" | "description" | "icon" | "color" | "targetAmount" | "deadline" | "status" | "isSinkingFund" | "linkedAccountId" | "allocatedAmount" | "monthlyContribution" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["goal"]>
 export type GoalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Goal$categoryArgs<ExtArgs>
-  linkedWallet?: boolean | Prisma.Goal$linkedWalletArgs<ExtArgs>
+  linkedAccount?: boolean | Prisma.Goal$linkedAccountArgs<ExtArgs>
   contributions?: boolean | Prisma.Goal$contributionsArgs<ExtArgs>
   recurringTransactions?: boolean | Prisma.Goal$recurringTransactionsArgs<ExtArgs>
+  ruleActions?: boolean | Prisma.Goal$ruleActionsArgs<ExtArgs>
   _count?: boolean | Prisma.GoalCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GoalIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Goal$categoryArgs<ExtArgs>
-  linkedWallet?: boolean | Prisma.Goal$linkedWalletArgs<ExtArgs>
+  linkedAccount?: boolean | Prisma.Goal$linkedAccountArgs<ExtArgs>
 }
 export type GoalIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Goal$categoryArgs<ExtArgs>
-  linkedWallet?: boolean | Prisma.Goal$linkedWalletArgs<ExtArgs>
+  linkedAccount?: boolean | Prisma.Goal$linkedAccountArgs<ExtArgs>
 }
 
 export type $GoalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1699,9 +1804,10 @@ export type $GoalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     category: Prisma.$CategoryPayload<ExtArgs> | null
-    linkedWallet: Prisma.$WalletPayload<ExtArgs> | null
+    linkedAccount: Prisma.$AccountPayload<ExtArgs> | null
     contributions: Prisma.$TransactionPayload<ExtArgs>[]
     recurringTransactions: Prisma.$RecurringTransactionPayload<ExtArgs>[]
+    ruleActions: Prisma.$RuleActionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1711,12 +1817,11 @@ export type $GoalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     description: string | null
     icon: string | null
     color: string | null
-    currency: string
     targetAmount: runtime.Decimal
     deadline: Date | null
     status: $Enums.GoalStatus
     isSinkingFund: boolean
-    linkedWalletId: string | null
+    linkedAccountId: string | null
     allocatedAmount: runtime.Decimal
     monthlyContribution: runtime.Decimal | null
     deletedAt: Date | null
@@ -2118,9 +2223,10 @@ export interface Prisma__GoalClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   category<T extends Prisma.Goal$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Goal$categoryArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  linkedWallet<T extends Prisma.Goal$linkedWalletArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Goal$linkedWalletArgs<ExtArgs>>): Prisma.Prisma__WalletClient<runtime.Types.Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  linkedAccount<T extends Prisma.Goal$linkedAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Goal$linkedAccountArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   contributions<T extends Prisma.Goal$contributionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Goal$contributionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recurringTransactions<T extends Prisma.Goal$recurringTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Goal$recurringTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecurringTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ruleActions<T extends Prisma.Goal$ruleActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Goal$ruleActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RuleActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2157,12 +2263,11 @@ export interface GoalFieldRefs {
   readonly description: Prisma.FieldRef<"Goal", 'String'>
   readonly icon: Prisma.FieldRef<"Goal", 'String'>
   readonly color: Prisma.FieldRef<"Goal", 'String'>
-  readonly currency: Prisma.FieldRef<"Goal", 'String'>
   readonly targetAmount: Prisma.FieldRef<"Goal", 'Decimal'>
   readonly deadline: Prisma.FieldRef<"Goal", 'DateTime'>
   readonly status: Prisma.FieldRef<"Goal", 'GoalStatus'>
   readonly isSinkingFund: Prisma.FieldRef<"Goal", 'Boolean'>
-  readonly linkedWalletId: Prisma.FieldRef<"Goal", 'String'>
+  readonly linkedAccountId: Prisma.FieldRef<"Goal", 'String'>
   readonly allocatedAmount: Prisma.FieldRef<"Goal", 'Decimal'>
   readonly monthlyContribution: Prisma.FieldRef<"Goal", 'Decimal'>
   readonly deletedAt: Prisma.FieldRef<"Goal", 'DateTime'>
@@ -2588,22 +2693,22 @@ export type Goal$categoryArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * Goal.linkedWallet
+ * Goal.linkedAccount
  */
-export type Goal$linkedWalletArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Goal$linkedAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Wallet
+   * Select specific fields to fetch from the Account
    */
-  select?: Prisma.WalletSelect<ExtArgs> | null
+  select?: Prisma.AccountSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Wallet
+   * Omit specific fields from the Account
    */
-  omit?: Prisma.WalletOmit<ExtArgs> | null
+  omit?: Prisma.AccountOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.WalletInclude<ExtArgs> | null
-  where?: Prisma.WalletWhereInput
+  include?: Prisma.AccountInclude<ExtArgs> | null
+  where?: Prisma.AccountWhereInput
 }
 
 /**
@@ -2652,6 +2757,30 @@ export type Goal$recurringTransactionsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.RecurringTransactionScalarFieldEnum | Prisma.RecurringTransactionScalarFieldEnum[]
+}
+
+/**
+ * Goal.ruleActions
+ */
+export type Goal$ruleActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RuleAction
+   */
+  select?: Prisma.RuleActionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RuleAction
+   */
+  omit?: Prisma.RuleActionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RuleActionInclude<ExtArgs> | null
+  where?: Prisma.RuleActionWhereInput
+  orderBy?: Prisma.RuleActionOrderByWithRelationInput | Prisma.RuleActionOrderByWithRelationInput[]
+  cursor?: Prisma.RuleActionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RuleActionScalarFieldEnum | Prisma.RuleActionScalarFieldEnum[]
 }
 
 /**

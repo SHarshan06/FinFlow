@@ -8,6 +8,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/src/components/ui/sidebar"
+import Link from "next/link"
 
 const navItems = [
   { title: "Dashboard",    url: "/dashboard",    icon: LayoutDashboard },
@@ -33,10 +34,10 @@ export function SidebarInsights() {
               asChild
               size="md"
             >
-              <a href={item.url}>
+              <Link href={item.url}>
                 <item.icon />
                 <span>{item.title}</span>
-              </a>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         ))}
